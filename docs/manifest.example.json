@@ -1,0 +1,1501 @@
+[
+  {
+    "id": "princess",
+    "assetName": "princess",
+    "name": "小公主",
+    "englishName": "Little Princess",
+    "element": "其他",
+    "role": "NPC",
+    "stars": 0
+  },
+  {
+    "id": "knight_captain",
+    "assetName": "knight_captain_2",
+    "name": "骑士团长伊娃",
+    "shortName": "伊娃",
+    "englishName": "Knight Captain Eva",
+    "element": "光",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "redhood",
+    "assetName": "redhood_2",
+    "name": "红斗篷埃尔韦拉",
+    "shortName": "埃尔韦拉",
+    "englishName": "Red Hood Elvira",
+    "element": "火",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "pet",
+    "assetName": "pet_2",
+    "name": "白兽",
+    "shortName": "白兽",
+    "englishName": "White Beast",
+    "element": "水",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "vampire_noble",
+    "assetName": "vampire_noble_2",
+    "name": "吸血鬼少女卡瑞娜",
+    "shortName": "卡瑞娜",
+    "englishName": "Vampire Girl Karina",
+    "element": "暗",
+    "role": "辅助",
+    "stars": 2
+  },
+  {
+    "id": "maiden",
+    "assetName": "maiden_2",
+    "name": "旅馆老板娘罗兰茵",
+    "shortName": "罗兰茵",
+    "englishName": "Innkeeper Loraine",
+    "element": "虚",
+    "role": "辅助",
+    "stars": 2
+  },
+  {
+    "id": "demon_sister",
+    "assetName": "demon_sister_2",
+    "name": "双胞胎搏击选手拉比",
+    "shortName": "拉比",
+    "englishName": "Twin Fighter Lavi",
+    "element": "火",
+    "role": "坦克",
+    "stars": 2
+  },
+  {
+    "id": "demon_brother",
+    "assetName": "demon_brother_2",
+    "name": "双胞胎治愈能手帕比",
+    "shortName": "帕比",
+    "englishName": "Twin Healer Favi",
+    "element": "水",
+    "role": "辅助",
+    "stars": 2
+  },
+  {
+    "id": "leaf_fairy",
+    "assetName": "leaf_fairy_2",
+    "name": "森林妖精青叶",
+    "shortName": "青叶",
+    "englishName": "Leaf Fairy Aoba",
+    "element": "土",
+    "role": "辅助",
+    "stars": 2
+  },
+  {
+    "id": "mad_scientist",
+    "assetName": "mad_scientist_2",
+    "name": "疯狂科学家吉蒙里",
+    "shortName": "吉蒙里",
+    "englishName": "Mad Scientist Gremory",
+    "element": "暗",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "pirate",
+    "assetName": "pirate_2",
+    "name": "海贼瑞秋",
+    "shortName": "瑞秋",
+    "englishName": "Pirate Rachel",
+    "element": "水",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "sniper",
+    "assetName": "sniper_2",
+    "name": "狙击手赫卡忒",
+    "shortName": "赫卡忒",
+    "englishName": "Sniper Hekate",
+    "element": "土",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "innuit",
+    "assetName": "innuit_2",
+    "name": "因纽特少女可可",
+    "shortName": "可可",
+    "englishName": "Innuit Girl Coco",
+    "element": "水",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "teatan_hero",
+    "assetName": "teatan_hero_2",
+    "name": "工程师玛丽安",
+    "shortName": "玛丽安",
+    "englishName": "Engineer Marianne",
+    "element": "土",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "ghost_buster",
+    "assetName": "ghost_buster_2",
+    "name": "科学家索菲",
+    "shortName": "索菲",
+    "englishName": "Scientist Sohee",
+    "element": "光",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "china_hero_boy",
+    "assetName": "china_hero_boy_2",
+    "name": "仙山拳名家佩儿",
+    "shortName": "佩儿",
+    "englishName": "Kung Fu Master Fei",
+    "element": "光",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "china_hero_girl",
+    "assetName": "china_hero_girl_2",
+    "name": "仙山拳名家梅儿",
+    "shortName": "梅儿",
+    "englishName": "Kung Fu Master Mei",
+    "element": "光",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "desert_slave",
+    "assetName": "desert_slave_2",
+    "name": "沙漠雇佣兵马修",
+    "shortName": "马修",
+    "englishName": "Desert Mercenary Marvin",
+    "element": "土",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "tanker",
+    "assetName": "tanker_2",
+    "name": "勇士挑战者克雷格",
+    "shortName": "克雷格",
+    "englishName": "Aspiring Warrior Craig",
+    "element": "土",
+    "role": "坦克",
+    "stars": 2
+  },
+  {
+    "id": "akayuki",
+    "assetName": "akayuki_2",
+    "name": "武士赤雪",
+    "shortName": "赤雪",
+    "englishName": "Swordsman Akayuki",
+    "element": "火",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "doll_girl",
+    "assetName": "doll_girl_2",
+    "name": "龙爪派岚芳",
+    "shortName": "岚芳",
+    "englishName": "Dragon Talon Clan Ranpang",
+    "element": "虚",
+    "role": "坦克",
+    "stars": 2
+  },
+  {
+    "id": "succubus",
+    "assetName": "succubus_2",
+    "name": "魅魔冒险家柚子",
+    "shortName": "柚子",
+    "englishName": "Succubus Adventurer Yuze",
+    "element": "暗",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "plitvice",
+    "assetName": "plitvice_3",
+    "name": "战争女神普利特维采",
+    "shortName": "普利特维采",
+    "englishName": "Goddess of War Plitvice",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "steam_princess",
+    "assetName": "steam_princess_2",
+    "name": "皇女阿依莎",
+    "shortName": "阿依莎",
+    "englishName": "Princess Aisha",
+    "element": "光",
+    "role": "辅助",
+    "stars": 2
+  },
+  {
+    "id": "uptown_lancer_girl",
+    "assetName": "uptown_lancer_girl_3",
+    "name": "淑女骑士拉碧丝",
+    "shortName": "拉碧丝",
+    "englishName": "Knight Lady Lapice",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "steam_knight",
+    "assetName": "steam_knight_2",
+    "name": "龙骑士夏皮拉",
+    "shortName": "夏皮拉",
+    "englishName": "Dragon Knight Shapira",
+    "element": "暗",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "swindler",
+    "assetName": "swindler_2",
+    "name": "吹牛魔法师道尔夫",
+    "shortName": "道尔夫",
+    "englishName": "Swindler Magician Dolf",
+    "element": "火",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "maid",
+    "assetName": "maid_2",
+    "name": "双面女仆艾米",
+    "shortName": "艾米",
+    "englishName": "Dual-personality Maid Amy",
+    "element": "虚",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "dragon_boy",
+    "assetName": "dragon_boy_2",
+    "name": "炎龙吉尔瓦斯",
+    "shortName": "吉尔瓦斯",
+    "englishName": "Fire Dragon Girgas",
+    "element": "火",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "survivor",
+    "assetName": "survivor_2",
+    "name": "异界旅人凯瑟琳",
+    "shortName": "凯瑟琳",
+    "englishName": "Dimension Traveler Catherine",
+    "element": "水",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "admiral",
+    "assetName": "admiral_3",
+    "name": "海军舰长玛丽娜",
+    "shortName": "玛丽娜",
+    "englishName": "Grand Admiral Marina",
+    "element": "水",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "villain_redhood",
+    "assetName": "villain_redhood_3",
+    "name": "红斗篷团伙领导人阿拉贝尔",
+    "shortName": "阿拉贝尔",
+    "englishName": "Executive Red Hood Arabelle",
+    "element": "暗",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "idol_captain",
+    "assetName": "idol_captain_3",
+    "name": "偶像骑士团长伊娃",
+    "shortName": "伊娃",
+    "englishName": "Idol Captain Eva",
+    "element": "虚",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "flower_girl",
+    "assetName": "flower_girl_3",
+    "name": "鲜花店少女芭莉",
+    "shortName": "芭莉",
+    "englishName": "Flower Girl Bari",
+    "element": "土",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "witch_coco",
+    "assetName": "witch_coco_3",
+    "name": "冰雪魔女瑞皮娜",
+    "shortName": "瑞皮娜",
+    "englishName": "Ice Witch Lupina",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "battleball_girl",
+    "assetName": "battleball_girl",
+    "name": "棒球少女莉耶",
+    "shortName": "莉耶",
+    "englishName": "Battleball Girl Rie",
+    "element": "虚",
+    "role": "射手",
+    "stars": 2
+  },
+  {
+    "id": "librarian",
+    "assetName": "librarian_3",
+    "name": "档案室文字记录员兰儿",
+    "shortName": "兰儿",
+    "englishName": "Scrivener Lahn",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "eugene",
+    "assetName": "eugene",
+    "name": "电影演员尤金",
+    "shortName": "尤金",
+    "englishName": "Movie Star Eugene",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "dancing_archer",
+    "assetName": "dancing_archer",
+    "name": "舞姬弓箭手蒂尼亚",
+    "shortName": "蒂尼亚",
+    "englishName": "Dancing Archer Tinia",
+    "element": "土",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "fire_bishop",
+    "assetName": "fire_bishop",
+    "name": "炎龙化身比什巴赫",
+    "shortName": "比什巴赫",
+    "englishName": "Dragon Avatar Vishuvac",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "eight_tail",
+    "assetName": "eight_tail",
+    "name": "八尾狐奈莉",
+    "shortName": "奈莉",
+    "englishName": "Eight-tailed Fox Nari",
+    "element": "虚",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "succubus_noble",
+    "assetName": "succubus_noble",
+    "name": "贵族魅魔比安卡",
+    "shortName": "比安卡",
+    "englishName": "Noble Succubus Bianca",
+    "element": "水",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "robot_tanker",
+    "assetName": "robot_tanker",
+    "name": "机甲战士欧格玛",
+    "shortName": "欧格玛",
+    "englishName": "Mecha Warrior Oghma",
+    "element": "暗",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "golem_rider",
+    "assetName": "golem_rider",
+    "name": "魔像骑士阿勒夫",
+    "shortName": "阿勒夫",
+    "englishName": "Golem Rider Alef",
+    "element": "土",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "festival_girl",
+    "assetName": "festival_girl",
+    "name": "驱魔师美娅",
+    "shortName": "美娅",
+    "englishName": "Exorcist Miya",
+    "element": "火",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "future_princess",
+    "assetName": "future_princess",
+    "name": "未来公主",
+    "shortName": "未来公主",
+    "englishName": "Future Princess",
+    "element": "光",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "garam",
+    "assetName": "garam",
+    "name": "九尾狐佳岚",
+    "shortName": "佳岚",
+    "englishName": "Nine-tailed Fox Garam",
+    "element": "水",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "invader_knight",
+    "assetName": "invader_knight",
+    "name": "黑暗魔法师贝丝",
+    "shortName": "贝丝",
+    "englishName": "Dark Magician Beth",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "rudolph",
+    "assetName": "rudolph",
+    "name": "圣诞老人小帮手鲁",
+    "shortName": "鲁",
+    "englishName": "Santa's Little Helper Rue",
+    "element": "土",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "viking",
+    "assetName": "viking",
+    "name": "寻龙少女奈娃",
+    "shortName": "奈娃",
+    "englishName": "Dragon Seeking Girl Neva",
+    "element": "光",
+    "role": "战士",
+    "stars": 2
+  },
+  {
+    "id": "store_angel",
+    "assetName": "store_angel",
+    "name": "大天使加百列",
+    "shortName": "加百列",
+    "englishName": "Archangel Gabriel",
+    "element": "光",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "china_chef",
+    "assetName": "china_chef",
+    "name": "醉刀仙琳",
+    "shortName": "琳",
+    "englishName": "Drunken Swordmaster Lynn",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "future_knight",
+    "assetName": "future_knight",
+    "name": "未来骑士",
+    "shortName": "未来骑士",
+    "englishName": "Future Knight",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "priestess",
+    "assetName": "priestess",
+    "name": "勇士教教主维罗妮卡",
+    "shortName": "维罗妮卡",
+    "englishName": "Chosen One's Archpriestess Veronica",
+    "element": "水",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "necromancer",
+    "assetName": "necromancer",
+    "name": "死灵法师诺克希娅",
+    "shortName": "诺克希娅",
+    "englishName": "Necromancer Noxia",
+    "element": "暗",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "alpaca_girl",
+    "assetName": "alpaca_girl",
+    "name": "丰收神兽梅丽尔",
+    "shortName": "梅丽尔",
+    "englishName": "Divine Beast of Harvest Mayreel",
+    "element": "土",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "mecha_android",
+    "assetName": "mecha_android",
+    "name": "机器人MK.99",
+    "shortName": "MK.99",
+    "englishName": "Android Mk.99",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "demon_ceo",
+    "assetName": "demon_ceo",
+    "name": "魔王莉莉丝",
+    "shortName": "莉莉丝",
+    "englishName": "Demon Queen Lilith",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "lady_thief",
+    "assetName": "lady_thief",
+    "name": "怪盗罗茜",
+    "shortName": "罗茜",
+    "englishName": "Trickster Lucy",
+    "element": "火",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "surfer_sohee",
+    "assetName": "surfer_sohee",
+    "name": "海滩科学家索菲",
+    "shortName": "索菲",
+    "englishName": "Scientist on the Beach Sohee",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "lifeguard_yuze",
+    "assetName": "lifeguard_yuze",
+    "name": "救生员柚子",
+    "shortName": "柚子",
+    "englishName": "Lifeguard Yuze",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "eleanor",
+    "assetName": "eleanor",
+    "name": "繁荣女神埃莉诺",
+    "shortName": "埃莉诺",
+    "englishName": "Goddess of Wealth Eleanor",
+    "element": "光",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "fire_harpy",
+    "assetName": "fire_harpy",
+    "name": "赤焰鹰身女妖辛缇拉",
+    "shortName": "辛缇拉",
+    "englishName": "Flame Harpy Scintilla",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "legendary_hero",
+    "assetName": "legendary_hero",
+    "name": "传奇勇士埃里娜",
+    "shortName": "埃里娜",
+    "englishName": "Legendary Hero Erina",
+    "element": "虚",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "kamael",
+    "assetName": "kamael",
+    "name": "丰收之神卡麦尔",
+    "shortName": "卡麦尔",
+    "englishName": "God of Harvest Kamael",
+    "element": "土",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "villain_android",
+    "assetName": "villain_android",
+    "name": "自主型机器人MK.2",
+    "shortName": "MK.2",
+    "englishName": "Autonomous Android Mk.2",
+    "element": "暗",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "mercenary",
+    "assetName": "mercenary",
+    "name": "海洋佣兵奥尔卡",
+    "shortName": "奥尔卡",
+    "englishName": "Warlord Mercenary Orca",
+    "element": "水",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "white_druid",
+    "assetName": "white_druid",
+    "name": "德鲁伊康娜",
+    "shortName": "康娜",
+    "englishName": "Druid Kanna",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "hana",
+    "assetName": "hana",
+    "name": "冥界使者哈娜",
+    "shortName": "哈娜",
+    "englishName": "Grim Reaper Hana",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "captain_rabbit",
+    "assetName": "captain_rabbit",
+    "name": "圣诞元素精灵卡洛儿",
+    "shortName": "卡洛儿",
+    "englishName": "Elemental of Christmas Carol",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "saintess",
+    "assetName": "saintess",
+    "name": "被束缚的孩子克拉拉",
+    "shortName": "克拉拉",
+    "englishName": "The Bound Child Clara",
+    "element": "火",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "parvati",
+    "assetName": "parvati",
+    "name": "模范员工帕尔瓦蒂",
+    "shortName": "帕尔瓦蒂",
+    "englishName": "Model Employee Parvati",
+    "element": "土",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "lina",
+    "assetName": "lina",
+    "name": "盗贼杀手莉娜",
+    "shortName": "莉娜",
+    "englishName": "Robbers' Killer Lina",
+    "element": "火",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "gourry",
+    "assetName": "gourry",
+    "name": "天才剑士高里",
+    "shortName": "高里",
+    "englishName": "Master Swordsman Gourry",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "xellos",
+    "assetName": "xellos",
+    "name": "兽神官杰洛士",
+    "shortName": "杰洛士",
+    "englishName": "Priest Xellos",
+    "element": "暗",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "half_vampire",
+    "assetName": "half_vampire",
+    "name": "半吸血鬼普莉希拉",
+    "shortName": "普莉希拉",
+    "englishName": "Half Vampire Priscilla",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "vampire_lord",
+    "assetName": "vampire_lord",
+    "name": "恶魔郡伯爵克劳德",
+    "shortName": "克劳德",
+    "englishName": "Demonshire’s Count Claude",
+    "element": "暗",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "sea_witch",
+    "assetName": "sea_witch",
+    "name": "海巫娅拉",
+    "shortName": "娅拉",
+    "englishName": "Sea Witch Ara",
+    "element": "水",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "sheep_girl",
+    "assetName": "sheep_girl",
+    "name": "兽人剑士蕾伊",
+    "shortName": "蕾伊",
+    "englishName": "Sword of Werebeasts Rey",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "summer_android",
+    "assetName": "summer_android",
+    "name": "小宝机器人AA72",
+    "shortName": "AA72",
+    "englishName": "Little Android AA72",
+    "element": "水",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "summer_loraine",
+    "assetName": "summer_loraine",
+    "name": "夏日旅馆老板娘罗兰茵",
+    "shortName": "罗兰茵",
+    "englishName": "Summer Innkeeper Loraine",
+    "element": "虚",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "party_mad_panda",
+    "assetName": "party_mad_panda",
+    "name": "派对不速之客疯狂熊猫团",
+    "shortName": "疯狂熊猫团",
+    "englishName": "Party Crasher Mad Panda Trio",
+    "element": "土",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "ms_chrome",
+    "assetName": "ms_chrome",
+    "name": "No.9克罗姆小姐",
+    "shortName": "克罗姆小姐",
+    "englishName": "No.9 Miss Chrom",
+    "element": "虚",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "vampire_captain",
+    "assetName": "vampire_captain",
+    "name": "近卫军队长瓦伦西亚",
+    "shortName": "瓦伦西亚",
+    "englishName": "Elite Royal Guard Captain Valencia",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "demon_operator",
+    "assetName": "demon_operator",
+    "name": "契约者克罗塞尔",
+    "shortName": "克罗塞尔",
+    "englishName": "Contractee Crosselle",
+    "element": "暗",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "demon_slayer",
+    "assetName": "demon_slayer",
+    "name": "屠戮者安德拉斯",
+    "shortName": "安德拉斯",
+    "englishName": "Slayer Andras",
+    "element": "水",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "kunoichi",
+    "assetName": "kunoichi",
+    "name": "忍者堇",
+    "shortName": "堇",
+    "englishName": "Kunoichi Sumire",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "demon_powergirl",
+    "assetName": "demon_powergirl",
+    "name": "破坏者拜蒙",
+    "shortName": "拜蒙",
+    "englishName": "Destroyer Pymon",
+    "element": "火",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "dai",
+    "assetName": "dai",
+    "name": "勇者达伊",
+    "shortName": "达伊",
+    "englishName": "Hero Dai",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "maam",
+    "assetName": "maam",
+    "name": "武斗家玛姆",
+    "shortName": "玛姆",
+    "englishName": "Martial Artist Maam",
+    "element": "土",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "popp",
+    "assetName": "popp",
+    "name": "魔法师波普",
+    "shortName": "波普",
+    "englishName": "Mage Popp",
+    "element": "火",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "desertelf_hunter",
+    "assetName": "desertelf_hunter",
+    "name": "猎人罗塞塔",
+    "shortName": "罗塞塔",
+    "englishName": "Huntress Rosetta",
+    "element": "土",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "white_beast",
+    "assetName": "white_beast",
+    "name": "白雪",
+    "shortName": "白雪",
+    "englishName": "White Snow",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "fallen_queen",
+    "assetName": "fallen_queen",
+    "name": "第1军团军长",
+    "shortName": "第1军团军长",
+    "englishName": "1st Corps Commander",
+    "element": "暗",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "hero_ai",
+    "assetName": "hero_ai",
+    "name": "H.E.R.O.S凯伊",
+    "shortName": "凯伊",
+    "englishName": "H.E.R.O.S KAI",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "cyborg_monk",
+    "assetName": "cyborg_monk",
+    "name": "机械行者千虑",
+    "shortName": "千虑",
+    "englishName": "Cyborg Monk Chun Ryeo",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "dragon_daughter",
+    "assetName": "dragon_daughter",
+    "name": "地龙公主爱梅莉丝",
+    "shortName": "爱梅莉丝",
+    "englishName": "Elder Dragon's Daughter Ameris",
+    "element": "土",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "mermaid",
+    "assetName": "mermaid",
+    "name": "海洋杂货商汐雅",
+    "shortName": "汐雅",
+    "englishName": "Sea Vendor Sia",
+    "element": "水",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "summer_amy",
+    "assetName": "summer_amy",
+    "name": "海滩女仆艾米",
+    "shortName": "艾米",
+    "englishName": "Beach Maid Amy",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "dokkaebi",
+    "assetName": "dokkaebi",
+    "name": "小妖怪银河",
+    "shortName": "银河",
+    "englishName": "Baby Dokkaebi Eunha",
+    "element": "虚",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "summer_shapira",
+    "assetName": "summer_shapira",
+    "name": "沙滩龙骑士夏皮拉",
+    "shortName": "夏皮拉",
+    "englishName": "Beach Dragon Knight Shapira",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "demon_governor",
+    "assetName": "demon_governor",
+    "name": "东部之王莫莉安",
+    "shortName": "莫莉安",
+    "englishName": "Overlord of the East Morrian",
+    "element": "土",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "demon_engineer",
+    "assetName": "demon_engineer",
+    "name": "被封印的贤者维涅特",
+    "shortName": "维涅特",
+    "englishName": "Incarcerated Scholar Vinette",
+    "element": "暗",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "shuran",
+    "assetName": "shuran",
+    "name": "炼丹师云苓",
+    "shortName": "云苓",
+    "englishName": "Pill Refiner Win Ling",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "demon_inspector",
+    "assetName": "demon_inspector",
+    "name": "魔界侦探奥迪尔",
+    "shortName": "奥迪尔",
+    "englishName": "Private Investigator Odile",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "bakeneko",
+    "assetName": "bakeneko",
+    "name": "猫咪武士米可",
+    "shortName": "米可",
+    "englishName": "Ronin Cat Mikke",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "guardian_angel",
+    "assetName": "guardian_angel",
+    "name": "天界之剑安吉",
+    "shortName": "安吉",
+    "englishName": "Sword of Heaven Angie",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "plague_doctor",
+    "assetName": "plague_doctor",
+    "name": "鸟嘴医生",
+    "shortName": "鸟嘴医生",
+    "englishName": "Plague Doctor",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "watcher",
+    "assetName": "watcher",
+    "name": "监察员瑜娜",
+    "shortName": "瑜娜",
+    "englishName": "Inspector Yuna",
+    "element": "土",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "slime_rimuru",
+    "assetName": "slime_rimuru",
+    "name": "八星魔王利姆鲁·特恩佩斯特",
+    "shortName": "利姆鲁·特恩佩斯特",
+    "englishName": "Eight-Star Demon Lord Rimuru Tempest",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "slime_shuna",
+    "assetName": "slime_shuna",
+    "name": "巫女姬朱菜",
+    "shortName": "朱菜",
+    "englishName": "Shrine Maiden(Kannagi) Shuna",
+    "element": "火",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "slime_milim",
+    "assetName": "slime_milim",
+    "name": "破坏的暴君米莉姆·纳瓦",
+    "shortName": "米莉姆·纳瓦",
+    "englishName": "Tyrant of Destruction Milim Nava",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "forest_elf",
+    "assetName": "forest_elf",
+    "name": "森林卫士艾丝黛尔",
+    "shortName": "艾丝黛尔",
+    "englishName": "Defender of the Forest Estel",
+    "element": "土",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "goat_girl",
+    "assetName": "goat_girl",
+    "name": "魔角猎人托佳",
+    "shortName": "托佳",
+    "englishName": "Horn Huntress Toga",
+    "element": "火",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "blue_dragon",
+    "assetName": "blue_dragon",
+    "name": "沧海龙族沄",
+    "shortName": "沄",
+    "englishName": "Dragon of the Vast Sea Yun",
+    "element": "水",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "pixy_girl",
+    "assetName": "pixy_girl",
+    "name": "孩子王珂洛涅",
+    "shortName": "珂洛涅",
+    "englishName": "King of the Hill Cornet",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "milkyway_girl",
+    "assetName": "milkyway_girl",
+    "name": "群星书记长蕾娜",
+    "shortName": "蕾娜",
+    "englishName": "Star Cluster Chief Scrivener Lena",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "sunyeo",
+    "assetName": "sunyeo",
+    "name": "萌新仙女妲彬",
+    "shortName": "妲彬",
+    "englishName": "Novice Heavenly Maiden Dabin",
+    "element": "土",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "boatracing_girl",
+    "assetName": "boatracing_girl",
+    "name": "海滩竞速瑞秋",
+    "shortName": "瑞秋",
+    "englishName": "Beach Racer Rachel",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "exorcist_girl",
+    "assetName": "exorcist_girl",
+    "name": "驱魔剑客莎娅",
+    "shortName": "莎娅",
+    "englishName": "Exorcist Swordswoman Saya",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "secret_agent",
+    "assetName": "secret_agent",
+    "name": "鱼鹰安娜",
+    "shortName": "安娜",
+    "englishName": "Osprey Anna",
+    "element": "虚",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "streamer_girl",
+    "assetName": "streamer_girl",
+    "name": "主播露莉",
+    "shortName": "露莉",
+    "englishName": "Streamer Ruri",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "soulpower_girl",
+    "assetName": "soulpower_girl",
+    "name": "灵魂术士桃花",
+    "shortName": "桃花",
+    "englishName": "Soul Mage Dohwa",
+    "element": "虚",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "ninja_leader",
+    "assetName": "ninja_leader",
+    "name": "雪华众上忍枣",
+    "shortName": "枣",
+    "englishName": "Elite Ninja Natsume",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "jade_shaman",
+    "assetName": "jade_shaman",
+    "name": "翡翠驱魔师塔莎",
+    "shortName": "塔莎",
+    "englishName": "Jade Exorcist Tasha",
+    "element": "土",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "frieren",
+    "assetName": "frieren",
+    "name": "活了千年以上的魔法使芙莉莲",
+    "shortName": "芙莉莲",
+    "englishName": "Mage of Over 1000 Years Frieren",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "fern",
+    "assetName": "fern",
+    "name": "一级魔法使菲伦",
+    "shortName": "菲伦",
+    "englishName": "First-class Mage Fern",
+    "element": "虚",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "stark",
+    "assetName": "stark",
+    "name": "战士休塔尔克",
+    "shortName": "休塔尔克",
+    "englishName": "Warrior Stark",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "twins_android",
+    "assetName": "twins_android",
+    "name": "双胞胎机器人妮芙缇",
+    "shortName": "妮芙缇",
+    "englishName": "Android Twin Nifty",
+    "element": "暗",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "valentine_ameris",
+    "assetName": "valentine_ameris",
+    "name": "巧克力收藏家爱梅莉丝",
+    "shortName": "爱梅莉丝",
+    "englishName": "Chocolate Collector Ameris",
+    "element": "虚",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "whiteday_girgas",
+    "assetName": "whiteday_girgas",
+    "name": "甜心捣蛋鬼吉尔瓦斯",
+    "shortName": "吉尔瓦斯",
+    "englishName": "Sweet Troublemaker Girgas",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "wrestler",
+    "assetName": "wrestler",
+    "name": "主赛选手凯莉",
+    "shortName": "凯莉",
+    "englishName": "Main Eventer Callie",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "panda_girl",
+    "assetName": "panda_girl",
+    "name": "懒懒美食家小满",
+    "shortName": "小满",
+    "englishName": "Laid-back Muncher Xiaoman",
+    "element": "土",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "mermaid_spy",
+    "assetName": "mermaid_spy",
+    "name": "代号J",
+    "shortName": "J",
+    "englishName": "Codename J",
+    "element": "水",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "adela_noble",
+    "assetName": "adela_noble",
+    "name": "女男爵黛西",
+    "shortName": "黛西",
+    "englishName": "Little Baroness Daisy",
+    "element": "水",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "summer_rie",
+    "assetName": "summer_rie",
+    "name": "海滩王牌击球手莉耶",
+    "shortName": "莉耶",
+    "englishName": "Beach Cleanup Hitter Rie",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "battleball_pitcher",
+    "assetName": "battleball_pitcher",
+    "name": "火焰左投手兰迪",
+    "shortName": "兰迪",
+    "englishName": "",
+    "element": "火",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "squirrel_girl",
+    "assetName": "squirrel_girl",
+    "name": "自由松鼠克莉希尔",
+    "shortName": "克莉希尔",
+    "englishName": "",
+    "element": "土",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "first_bishop",
+    "assetName": "first_bishop",
+    "name": "最初的化身凯勒",
+    "shortName": "凯勒",
+    "englishName": "",
+    "element": "火",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "eternal_flame",
+    "assetName": "eternal_flame",
+    "name": "纯净之火伊露妮",
+    "shortName": "伊露妮",
+    "englishName": "",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "fox_shikigami",
+    "assetName": "fox_shikigami",
+    "name": "阴阳师若藻",
+    "shortName": "若藻",
+    "englishName": "",
+    "element": "水",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "magical_girl",
+    "assetName": "magical_girl",
+    "name": "神秘紫罗兰遥",
+    "shortName": "遥",
+    "englishName": "",
+    "element": "光",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "gnome_doctor",
+    "assetName": "gnome_doctor",
+    "name": "地精医生诺艾尔",
+    "shortName": "诺艾尔",
+    "englishName": "",
+    "element": "土",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "klen",
+    "assetName": "klen",
+    "name": "魔兽之王克伦",
+    "shortName": "克伦",
+    "englishName": "",
+    "element": "暗",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "nelluru",
+    "assetName": "nelluru",
+    "name": "温和的乳母涅露露",
+    "shortName": "涅露露",
+    "englishName": "",
+    "element": "火",
+    "role": "坦克",
+    "stars": 3
+  },
+  {
+    "id": "alicia",
+    "assetName": "alicia",
+    "name": "尸之勇者阿莉西亚",
+    "shortName": "阿莉西亚",
+    "englishName": "",
+    "element": "虚",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "second_bishop",
+    "assetName": "second_bishop",
+    "name": "均衡的化身拉克里玛",
+    "shortName": "拉克里玛",
+    "englishName": "",
+    "element": "光",
+    "role": "射手",
+    "stars": 3
+  },
+  {
+    "id": "carp_girl",
+    "assetName": "carp_girl",
+    "name": "福运金鲤金鳞儿",
+    "shortName": "金鳞儿",
+    "englishName": "",
+    "element": "水",
+    "role": "战士",
+    "stars": 3
+  },
+  {
+    "id": "bridge_messenger",
+    "assetName": "bridge_messenger",
+    "name": "反击的使者塞拉",
+    "shortName": "塞拉",
+    "englishName": "",
+    "element": "土",
+    "role": "辅助",
+    "stars": 3
+  },
+  {
+    "id": "bridge_driver",
+    "assetName": "bridge_driver",
+    "name": "bridge_driver",
+    "shortName": "bridge_driver",
+    "englishName": "",
+    "element": "暗",
+    "role": "战士",
+    "stars": 3
+  }
+]
