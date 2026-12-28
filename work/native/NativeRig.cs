@@ -205,6 +205,9 @@ namespace SkyDesk {
      }
      return null;
    }
+   internal static bool HoldsLastPose(string action){
+     return action=="salute"||action=="question";
+   }
    void Play(string action,string dir){
      curr=Load(dir);
      var d=curr.data;
@@ -233,9 +236,9 @@ namespace SkyDesk {
      var sub=First(d,"[sub]","idle",dir);
      if(main==null)throw new InvalidDataException("缺少动作 "+moves);
      curr.state.ClearTracks();sk.SetToSetupPose();
-     // Clara's idle layer also animates her body and the guardian's saluting hand.
-     // Exclude those keys only for this salute. Keep the original idle clip intact.
-     if(action=="salute"&&Entry.id=="saintess"&&sub!=null){
+     // Clara's idle layer also keys her body and the guardian's hands.
+     // Keep it from overriding held poses without changing the original idle clip.
+     if(HoldsLastPose(action)&&Entry.id=="saintess"&&sub!=null){
        var tracks=sub.Timelines.FindAll(t=>{
          var bone=t as IBoneTimeline;
          return bone==null||(!main.HasTimeline(t.PropertyId)&&
@@ -244,7 +247,7 @@ namespace SkyDesk {
        if(tracks.Count!=sub.Timelines.Count)sub=new Animation(sub.Name,tracks,sub.Duration);
      }
      AnimationDuration=main.Duration;
-     var track=curr.state.SetAnimation(0,main,action!="land"&&action!="fall"&&action!="jump"&&action!="salute");
+     var track=curr.state.SetAnimation(0,main,action!="land"&&action!="fall"&&action!="jump"&&!HoldsLastPose(action));
      track.MixDuration=0;
      if(expression!=null)curr.state.SetAnimation(1,expression,true).MixDuration=0;
      if(sub!=null)curr.state.SetAnimation(2,sub,true).MixDuration=0;
@@ -258,8 +261,8 @@ namespace SkyDesk {
      if(start)Play(action,dir);
      float dt=(float)(seconds-prior);prior=seconds;
      curr.skeleton.Update(dt);curr.state.Update(dt);
-     // Hold the salute and expression, but let [sub]idle advance on its own clock.
-     if(action=="salute"&&seconds>=AnimationDuration){
+     // Hold the body and expression, but let [sub]idle advance on its own clock.
+     if(HoldsLastPose(action)&&seconds>=AnimationDuration){
        curr.state.GetCurrent(0).TrackTime=(float)AnimationDuration;
        var expression=curr.state.GetCurrent(1);
        if(expression!=null)expression.TrackTime=(float)AnimationDuration;

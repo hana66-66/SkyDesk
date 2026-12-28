@@ -20,7 +20,7 @@ using D=System.Drawing;
 
 [assembly: AssemblyTitle("桌上浮游城")]
 [assembly: AssemblyProduct("桌上浮游城 · 旅馆")]
-[assembly: AssemblyVersion("0.4.4.0")]
+[assembly: AssemblyVersion("0.4.5.0")]
 namespace SkyDesk {
  public sealed class Person:System.ComponentModel.INotifyPropertyChanged {
   public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
@@ -184,7 +184,7 @@ namespace SkyDesk {
     // Allow for the full path of Hana's orb or volleyball up front. Otherwise
     // a new high point of the ball shrinks the preview during a held pose.
     if(live.Rig.Entry.assetName=="hana"||live.Rig.Entry.assetName=="hana_beachball"){
-      if(live.LastMode=="salute"){
+      if(NativeRig.HoldsLastPose(live.LastMode)){
         half=Math.Max(half,76);above=Math.Max(above,104);
       }else if(live.LastMode=="idle"||live.LastMode=="sit"||live.LastMode=="eat"||live.LastMode=="sleep"){
         bool sleeping=live.LastMode=="sleep";
@@ -423,19 +423,19 @@ namespace SkyDesk {
      foreach(int ix in new[]{1,2,3,0}){styles.SelectedIndex=ix;if(pet.LiveRig.Rig.Skin!=wearable[ix].skin)throw new Exception("skin");}
      foreach(int ix in new[]{1,2,3,0})faces.SelectedIndex=ix;
      pet.Tests();
-     pet.CheckSalute();
+     pet.CheckHeldPoses();
      CheckVoiceUI();
      Select(All.Single(p=>p.Id=="hana"));
      Wear(current.Dresses.First(d=>d.Entry==current.Local&&d.skin=="hana_5"));
-     pet.CheckSalute();
+     pet.CheckHeldPoses();
      pet.CheckSeated();
      Wear(current.Dresses.Single(d=>d.code=="hana_beachball"));
-     pet.CheckSalute();
+     pet.CheckHeldPoses();
      pet.CheckSeated();
      pet.CheckSleep();
      pet.CheckCaptions();
      Select(All.Single(p=>p.Id=="saintess"));
-     pet.CheckSalute();
+     pet.CheckHeldPoses();
      pet.Hide();
      Select(All.Single(p=>p.Id=="vampire_lord"));
      styles.SelectedIndex=wearable.FindIndex(d=>d.skin=="metamorph");pet.Do("gift");

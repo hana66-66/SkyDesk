@@ -85,9 +85,10 @@ class CheckPack
                 Assert(pack.Name == "中文名" && pack.Get("walk", 9).GetPixel(2, 2).R == 10, "ZIP subfolder, case independent");
             Assert(test.CanRead, "ZIP stream kept open");
         }
-        using (var test = Zip("idle/1.png", a, "salute/1.png", a, "salute/2.png", b))
-        using (var pack = FramePack.LoadZip(test, "salute"))
-            Assert(pack.Get("salute", 0)!=pack.Get("salute", 1) && pack.Get("salute", 20)==pack.Get("salute", 1), "salute holds last frame");
+        foreach (string state in new[] { "salute", "question" })
+        using (var test = Zip("idle/1.png", a, state+"/1.png", a, state+"/2.png", b))
+        using (var pack = FramePack.LoadZip(test, state))
+            Assert(pack.Get(state, 0)!=pack.Get(state, 1) && pack.Get(state, 20)==pack.Get(state, 1), state+" holds last frame");
         using (var test = Zip("idle/1.png", a))
         {
             string path = Path.Combine("work", "packtests", "generated.zip");

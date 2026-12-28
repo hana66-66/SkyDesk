@@ -350,6 +350,32 @@ namespace SkyDesk.EditorTools
                     throw new InvalidDataException("Wrong response: "+script.Id);
             }
         }
+        static void VerifyHeldQuestion(SkyDeskPreview preview,string accessory)
+        {
+            // AssertSpeech just triggered the rapid-tap reaction at time zero.
+            var rig=Field<SpinePortrait>(preview,"portrait");
+            if(rig.ActionName!="question_front"||
+               Mathf.Abs((Field<float>(preview,"poke")-rig.ActionDuration)/Motion.PlaybackRate-1.5f)>.001f)
+                throw new InvalidDataException("Incorrect question clip or hold duration.");
+            int start=rig.PoseHash();
+            rig.Render("question","front",rig.ActionDuration,false);
+            var skeleton=(Spine.Skeleton)typeof(SpinePortrait).GetField("active",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(rig);
+            var head=skeleton.FindBone("[base]head");
+            var prop=skeleton.FindBone(accessory);
+            float angle=head.WorldRotationX,x=prop.WorldX,y=prop.WorldY;
+            int end=rig.PoseHash(),changes=0;
+            if(start==end)throw new InvalidDataException("Question looped back to the start.");
+            for(int frame=0;frame<30;frame++)
+            {
+                rig.Render("question","front",.05f*Motion.PlaybackRate,false);
+                if(Mathf.Abs(angle-head.WorldRotationX)>.001f)throw new InvalidDataException("Head moved during question hold.");
+                if((prop.WorldX!=x||prop.WorldY!=y)&&rig.PoseHash()!=end)changes++;
+            }
+            if(changes<25)throw new InvalidDataException("Frozen "+accessory);
+            preview.Respond(true);
+            if(start!=rig.PoseHash())throw new InvalidDataException("Repeated rapid tap did not restart the pose.");
+            Debug.Log("[SkyDeskTest] Question: held 1.5s, "+accessory+" animated "+changes+"/30 samples, restart OK.");
+        }
         static void VerifyWardrobe(SkyDeskPreview preview,List<Entry> entries,string output,string[] states)
         {
             if(!Directory.Exists(Path.Combine(Entry.SourceRoot(),"..","gtwiki","data")))return;
@@ -367,6 +393,7 @@ namespace SkyDesk.EditorTools
                     throw new InvalidDataException("Mismatched base dialogue "+entry.id);
                 preview.Select(entry);
                 AssertSpeech(preview,dialogue);
+                if(entry.id=="hana")VerifyHeldQuestion(preview,"firefly");
                 if(!npc){speaking++;scriptCount+=dialogue.Count;}
                 if(wardrobe.Super.Count>0)unique++;
                 catalog.Add(string.Join("\t",entry.id,entry.assetName,entry.Name,npc?"NPC 英文原声译文":"初始","ok",dialogue.Id,dialogue.Good.Count,dialogue.Bad.Count,12,""));
@@ -402,6 +429,7 @@ namespace SkyDesk.EditorTools
                             {
                                 if(!preview.ChangeOutfit(look))throw new InvalidDataException(Field<string>(preview,"outfitStatus"));
                                 AssertSpeech(preview,look.Dialogue);
+                                if(look.Code=="hana_beachball")VerifyHeldQuestion(preview,"ball");
                                 rig=Field<SpinePortrait>(preview,"portrait");
                             }
                             else rig=new SpinePortrait(look.Model);

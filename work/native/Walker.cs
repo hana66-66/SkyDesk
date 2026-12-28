@@ -16,7 +16,7 @@ using D=System.Drawing;
 namespace SkyDesk {
  internal sealed class Walker:Window {
   const double PlaybackRate=.7;
-  const double SaluteHoldSeconds=1.5;
+  const double PoseHoldSeconds=1.5;
   [DllImport("user32.dll")]static extern int GetWindowLong(IntPtr w,int id);
   [DllImport("user32.dll")]static extern int SetWindowLong(IntPtr w,int id,int flags);
   [DllImport("user32.dll")]static extern IntPtr FindWindow(string cls,string title);
@@ -261,6 +261,7 @@ namespace SkyDesk {
     case "idle":Player.Stop();fxTime=0;Set("idle",5.0);break;
     case "run":direction=X>work.Left+work.Width/2?-1:1;Set(which,4.5);break;
     case "dance":Set(which,6.4);break;
+    case "question":
     case "salute":
       double clip;
       if(HasPack){
@@ -269,7 +270,7 @@ namespace SkyDesk {
         LiveRig.Draw(which,0);
         clip=LiveRig.Rig.AnimationDuration;
       }
-      Set(which,clip+SaluteHoldSeconds*PlaybackRate);
+      Set(which,clip+PoseHoldSeconds*PlaybackRate);
       break;
     case "jump":Set(which,.76);break;
     case "walk":direction=X>work.Left+work.Width/2?-1:1;Set("walk",5.3);break;
@@ -277,7 +278,6 @@ namespace SkyDesk {
     case "sleep":Set(which,55);break;
     case "gift":Set(which,4.6);break;
     case "eat":Set(which,3.4);break;
-    case "question":Set(which,1.9);break;
     default:Set("happy",1.35);break;
     }
     if(which!="idle")Speak(which);else Paint();
@@ -345,7 +345,7 @@ namespace SkyDesk {
    if(!Supported()){vy=0;Set("fall",1000);return;}
    if(elapsed>=duration)Next();
   }
-  float[] SalutePose(){
+  float[] BodyPose(){
     var pose=new List<float>();
     foreach(string name in new[]{"body","head","armL","armR","elbowL","elbowR","legL","legR"}){
       var bone=LiveRig.Rig.FindBone("[base]"+name);
@@ -355,19 +355,26 @@ namespace SkyDesk {
       var hand=LiveRig.Rig.FindBone("S_handL");
       pose.AddRange(new[]{hand.WorldX,hand.WorldY,hand.A,hand.B});
     }
-    if(pose.Count<24)throw new Exception("missing salute bones");
+    if(pose.Count<24)throw new Exception("missing pose bones");
     return pose.ToArray();
   }
-  internal void CheckSalute(){
-    Home();Do("salute");
+  internal void CheckHeldPoses(){
+    CheckHeldPose("salute");
+    CheckHeldPose("question");
+  }
+  void CheckHeldPose(string mode){
+    Home();
+    if(mode=="question"){
+      lastTap=-10;Tap();Tap();Tap();
+    }else Do(mode);
     var rig=LiveRig.Rig;
     double clip=rig.AnimationDuration;
-    if(clip<=0||!rig.AnimationName.StartsWith("salute"))throw new Exception("salute clip");
-    var start=SalutePose();
+    if(action!=mode||clip<=0||!rig.AnimationName.StartsWith(mode))throw new Exception(mode+" clip "+rig.AnimationName);
+    var start=BodyPose();
     Step(clip/PlaybackRate);Paint();
-    var end=SalutePose();
+    var end=BodyPose();
     if(rig.Surface.Ink.IsEmpty||System.Linq.Enumerable.SequenceEqual(start,end))
-      throw new Exception("salute returned to first frame");
+      throw new Exception(mode+" returned to first frame");
     int offsetX=LiveRig.VisibleLeft-rig.Surface.Ink.X,offsetY=LiveRig.VisibleTop-rig.Surface.Ink.Y;
     bool hana=rig.Entry.id=="hana";
     var prop=rig.FindBone(rig.Entry.assetName=="hana_beachball"?"ball":"firefly");
@@ -379,9 +386,9 @@ namespace SkyDesk {
     for(int i=0;i<14;i++){
       float x=hana?prop.WorldX:0,y=hana?prop.WorldY:0;
       Step(.1);Paint();
-      if(action!="salute"||!System.Linq.Enumerable.SequenceEqual(end,SalutePose())||
+      if(action!=mode||!System.Linq.Enumerable.SequenceEqual(end,BodyPose())||
          offsetX!=LiveRig.VisibleLeft-rig.Surface.Ink.X||offsetY!=LiveRig.VisibleTop-rig.Surface.Ink.Y)
-        throw new Exception("salute did not hold "+i);
+        throw new Exception(mode+" did not hold "+i);
       if(hana){
         LiveRig.Image.CopyPixels(next,LiveRig.Width*4,0);
         if((x!=prop.WorldX||y!=prop.WorldY)&&!System.Linq.Enumerable.SequenceEqual(frame,next))changed++;
@@ -389,10 +396,11 @@ namespace SkyDesk {
       }
     }
     if(hana&&changed<10)throw new Exception("frozen accessory "+rig.Entry.assetName+" "+changed);
-    Step(.11);Paint();if(action!="idle"||LiveRig.LastMode!="idle")throw new Exception("salute timeout");
-    Do("salute");Step(.1);Paint();Do("idle");
-    if(action!="idle"||LiveRig.LastMode!="idle")throw new Exception("salute interruption");
-    Report+=" | "+rig.Entry.assetName+" salute once + 1.5s hold + idle OK"+(hana?", moving accessory "+changed+"/14":"");
+    Step(.099);Paint();if(action!=mode)throw new Exception(mode+" ended before 1.5s");
+    Step(.002);Paint();if(action!="idle"||LiveRig.LastMode!="idle")throw new Exception(mode+" timeout");
+    Do(mode);Step(clip/PlaybackRate+.1);Paint();Do("idle");
+    if(action!="idle"||LiveRig.LastMode!="idle")throw new Exception(mode+" interruption");
+    Report+=" | "+rig.Entry.assetName+" "+mode+" once + 1.5s hold + idle OK"+(hana?", moving accessory "+changed+"/14":"");
   }
   internal void CheckSeated(){
     Home();

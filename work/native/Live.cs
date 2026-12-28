@@ -38,7 +38,8 @@ namespace SkyDesk {
   public void Draw(string mode,double time){
     string dir=Facing!="auto"&&(mode=="idle"||mode=="walk"||mode=="run")?Facing:null;
     bool start=LastMode!=mode||time<lastTime||LastDir!=Facing;
-    bool reachedHold=mode=="salute"&&lastTime<Rig.AnimationDuration&&time>=Rig.AnimationDuration;
+    bool heldPose=NativeRig.HoldsLastPose(mode);
+    bool reachedHold=heldPose&&lastTime<Rig.AnimationDuration&&time>=Rig.AnimationDuration;
     if(!start&&!reachedHold&&time-lastTime<1.0/36)return;
     Rig.Sample(mode,time,dir);
     LastMode=mode;lastTime=time;LastDir=Facing;
@@ -58,7 +59,7 @@ namespace SkyDesk {
     int floor=ink.Y+ink.Height;
     int baseline=mode=="land"?floor:Math.Max(Rig.Bottom,floor);
     int center=Raster.X;
-    if(mode=="sit"||mode=="eat"||mode=="salute"){
+    if(mode=="sit"||mode=="eat"||heldPose){
       if(start||restBaseline==0){
         int support=Rig.Surface.Support(Raster.X-10,20,5,180);
         int drop=mode=="sit"?1:mode=="eat"?2:0;

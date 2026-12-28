@@ -31,6 +31,7 @@ namespace SkyDesk
         string outfitStatus="";
         int goodCursor,badCursor;
         float previousTap=-10;
+        const float QuestionHoldSeconds=1.5f;
         bool lastNegative;
         public string LatestLine {get; private set;}
         AudioSource speaker;
@@ -134,6 +135,13 @@ namespace SkyDesk
         public void Respond(bool rapid)
         {
             outfitStatus="";lastNegative=rapid;poke=.92f;
+            if(rapid&&portrait!=null&&!motion.Dragging&&!motion.Airborne)
+            {
+                // A second rapid tap restarts the clip, even while the last pose is held.
+                portrait.Render("question","front",0,restart:true);
+                cycle=0;
+                poke=portrait.ActionDuration+QuestionHoldSeconds*Motion.PlaybackRate;
+            }
             StopVoice();
             var line=Dialogue?.ResponseAt(rapid,rapid?badCursor++:goodCursor++);
             LatestLine=line?.Text??"";

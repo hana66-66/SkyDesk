@@ -25,6 +25,7 @@ namespace SkyDesk
         Spine.Animation body,emotion,sub;
         public Texture2D Surface {get; private set;}
         public string ActionName { get {return body!=null?body.Name:"";} }
+        public float ActionDuration { get {return body?.Duration??0f;} }
         public string SkinName { get {return active!=null && active.Skin!=null?active.Skin.Name:"default";} }
         public string CurrentFacing {get {return lastFace;}}
         public int NumSkins {get{return active==null?0:active.Data.Skins.Count;}}
@@ -96,6 +97,7 @@ namespace SkyDesk
             foreach(var key in candidates){var a=data.FindAnimation(key+"_"+facing)??data.FindAnimation(key);if(a!=null)return a;}
             return null;
         }
+        static bool HoldsPose(string pose) { return pose=="salute"||pose=="question"; }
         void Bind(string pose,string facing)
         {
             if(facing!="side"&&!File.Exists(entry.SkeletonPath(facing)))facing="side";
@@ -118,9 +120,9 @@ namespace SkyDesk
             else if(pose=="clap"||pose=="dance"||pose=="eat"||pose=="nod"||pose=="jump"||pose=="salute")emotion=Find(d,facing,"[emo]smile","[emo]idle");
             else emotion=Find(d,facing,"[emo]idle");
             sub=Find(d,facing,"[sub]idle");
-            // Clara's idle track also keys her body and the guardian's saluting arm.
+            // Clara's idle track also keys her body and the guardian's arm.
             // Filter the local layer only, retaining animated props and the original clip.
-            if(pose=="salute"&&entry.id=="saintess"&&body!=null&&sub!=null)
+            if(HoldsPose(pose)&&entry.id=="saintess"&&body!=null&&sub!=null)
             {
                 var tracks=sub.Timelines.FindAll(t=>{
                     var bone=t as IBoneTimeline;
@@ -146,20 +148,20 @@ namespace SkyDesk
         void Sample(float time)
         {
             active.SetToSetupPose();
-            bool salute=lastPose=="salute"&&body!=null;
-            float poseTime=salute?Mathf.Min(time,body.Duration):time;
-            body?.Apply(active,0,poseTime,!salute,null,1,MixBlend.Replace,MixDirection.In);
+            bool hold=HoldsPose(lastPose)&&body!=null;
+            float poseTime=hold?Mathf.Min(time,body.Duration):time;
+            body?.Apply(active,0,poseTime,!hold,null,1,MixBlend.Replace,MixDirection.In);
             emotion?.Apply(active,0,poseTime,true,null,1,MixBlend.Replace,MixDirection.In);
             sub?.Apply(active,0,time,true,null,1,MixBlend.Replace,MixDirection.In);
             DrawSkeleton();
         }
-        public void Render(string pose,string facing,float delta,bool upload=true)
+        public void Render(string pose,string facing,float delta,bool upload=true,bool restart=false)
         {
             if(facing!="side"&&!rigs.ContainsKey(facing)&&!File.Exists(entry.SkeletonPath(facing)))facing="side";
-            bool start=lastPose!=pose||lastFace!=facing;
+            bool start=restart||lastPose!=pose||lastFace!=facing;
             if(start)Bind(pose,facing);
             clock+=delta;
-            bool settle=start&&(pose=="seat"||pose=="eat"||pose=="salute");
+            bool settle=start&&(pose=="seat"||pose=="eat"||HoldsPose(pose));
             Sample(settle?0:clock);
             if(settle)
             {

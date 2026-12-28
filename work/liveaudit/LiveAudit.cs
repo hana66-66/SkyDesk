@@ -34,7 +34,7 @@ namespace SkyDesk {
       var p=typeof(NativeRig).GetField("curr",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(rig);
       var st=(AnimationState)p.GetType().GetField("state").GetValue(p);
       var core=st.GetCurrent(0).Animation.Duration;
-      var duration=m=="salute"?core+1.5*.7:Math.Min(6,Math.Max(0.45,core));
+      var duration=NativeRig.HoldsLastPose(m)?core+1.5*.7:Math.Min(6,Math.Max(0.45,core));
       int anchor=live.Baseline;
       int lim=rate==0?7:(int)Math.Ceiling(duration*rate)+1;
       for(int i=0;i<lim;i++){
@@ -44,7 +44,7 @@ namespace SkyDesk {
        int floor=k.Y+k.Height;
        int baseline=live.Baseline;
        int center=m=="sleep"?live.SleepCenter:Raster.X;
-       if((m=="sleep"||m=="sit"||m=="eat"||m=="salute")&&baseline!=anchor){
+       if((m=="sleep"||m=="sit"||m=="eat"||NativeRig.HoldsLastPose(m))&&baseline!=anchor){
         lock(gate){errors++;rows.WriteLine("DRIFT\t"+hero.id+"\t"+skin+"\t"+input+"\t"+tm);}
        }
        center=Math.Min(k.X+live.Width/2,Math.Max(center,k.X+k.Width-live.Width/2));

@@ -34,7 +34,8 @@ namespace SkyDesk
         {
             Bitmap[] action;
             if (state == null || !Frames.TryGetValue(state, out action)) action = Frames["idle"];
-            else if (IgnoreCase.Equals(state, "salute")) return action[Math.Max(0, Math.Min(frame, action.Length - 1))];
+            else if (IgnoreCase.Equals(state, "salute") || IgnoreCase.Equals(state, "question"))
+                return action[Math.Max(0, Math.Min(frame, action.Length - 1))];
             return action[((frame % action.Length) + action.Length) % action.Length];
         }
 
