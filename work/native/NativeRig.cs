@@ -49,6 +49,17 @@ namespace SkyDesk {
     internal const int S=2, W=384,H=384, X=192,Y=224;
     internal readonly int[] Pixels=new int[W*H];
     internal Int32Rect Ink;
+    // Bottom edge of a substantial row of pixels in a vertical strip.
+    internal int Support(int left,int width,int hits,int alpha){
+      int right=Math.Min(W,left+width);
+      left=Math.Max(0,left);
+      for(int y=Ink.Y+Ink.Height-1;y>=Ink.Y;y--){
+        int count=0;
+        for(int x=left;x<right;x++)
+          if(((uint)Pixels[y*W+x]>>24)>=alpha&&++count==hits)return y+1;
+      }
+      return -1;
+    }
     readonly SkeletonClipping clip=new SkeletonClipping();
     float[] vertex=new float[128];
     static readonly int[] Quad={0,1,2,2,3,0};
@@ -159,6 +170,8 @@ namespace SkyDesk {
    public List<string> Skins {get;private set;}
    public Int32Rect Standing;
    public int Bottom;
+   float sleepTilt;
+   internal Bone FindBone(string name){return curr.skeleton.FindBone(name);}
    public NativeRig(NativeEntry entry,string skin=null,Raster surface=null){
      Entry=entry;Surface=surface??new Raster();
      FrontOK=File.Exists(Path.Combine(entry.Dir,entry.assetName+"_front.bytes"));
@@ -220,6 +233,16 @@ namespace SkyDesk {
      var sub=First(d,"[sub]","idle",dir);
      if(main==null)throw new InvalidDataException("缺少动作 "+moves);
      curr.state.ClearTracks();sk.SetToSetupPose();
+     // Clara's idle layer also animates her body and the guardian's saluting hand.
+     // Exclude those keys only for this salute. Keep the original idle clip intact.
+     if(action=="salute"&&Entry.id=="saintess"&&sub!=null){
+       var tracks=sub.Timelines.FindAll(t=>{
+         var bone=t as IBoneTimeline;
+         return bone==null||(!main.HasTimeline(t.PropertyId)&&
+           !d.Bones.Items[bone.BoneIndex].Name.StartsWith("[base]",StringComparison.Ordinal));
+       });
+       if(tracks.Count!=sub.Timelines.Count)sub=new Animation(sub.Name,tracks,sub.Duration);
+     }
      AnimationDuration=main.Duration;
      var track=curr.state.SetAnimation(0,main,action!="land"&&action!="fall"&&action!="jump"&&action!="salute");
      track.MixDuration=0;
@@ -231,14 +254,33 @@ namespace SkyDesk {
    public void Sample(string action,double seconds,string direction=null){
      string dir=direction??((action=="happy"||action=="question"||action=="salute"||action=="gift")?"front":"side");
      if(SideOnly||(dir=="front"&&!FrontOK)||(dir=="back"&&!BackOK))dir="side";
-     if(action!=mode||dir!=face||seconds<prior)Play(action,dir);
-     // Hold the complete salute, including props and expression, on the final pose.
-     if(action=="salute")seconds=Math.Min(seconds,AnimationDuration);
+     bool start=action!=mode||dir!=face||seconds<prior;
+     if(start)Play(action,dir);
      float dt=(float)(seconds-prior);prior=seconds;
      curr.skeleton.Update(dt);curr.state.Update(dt);
-     if(action=="salute"&&seconds>=AnimationDuration)curr.state.GetCurrent(0).TrackTime=(float)AnimationDuration;
+     // Hold the salute and expression, but let [sub]idle advance on its own clock.
+     if(action=="salute"&&seconds>=AnimationDuration){
+       curr.state.GetCurrent(0).TrackTime=(float)AnimationDuration;
+       var expression=curr.state.GetCurrent(1);
+       if(expression!=null)expression.TrackTime=(float)AnimationDuration;
+     }
      curr.state.Apply(curr.skeleton);
-     curr.skeleton.UpdateWorldTransform();Surface.Draw(curr.skeleton);
+     var sk=curr.skeleton;
+     if(action=="sleep"&&AnimationName=="sleep_side"){
+       if(start){
+         sk.UpdateWorldTransform();Surface.Draw(sk);
+         // Side sleepers face up with their head on the left. Lower raised feet
+         // just enough to share the ledge with the head, once per pose.
+         int head=Surface.Support(Raster.X-32,24,5,192),legs=Surface.Support(Raster.X+12,24,5,192);
+         sleepTilt=head<0||legs<0?0:(float)Math.Min(20,Math.Atan(Math.Max(0,head-legs-4)/44.0)*180/Math.PI);
+         if(sleepTilt==0)return;
+       }
+       float original=sk.RootBone.Rotation;
+       sk.RootBone.Rotation=original-sleepTilt;
+       sk.UpdateWorldTransform();
+       sk.RootBone.Rotation=original;
+     }else sk.UpdateWorldTransform();
+     Surface.Draw(sk);
    }
    public static string Label(string s){
      if(s=="transform"||s=="metamorph")return "变身";

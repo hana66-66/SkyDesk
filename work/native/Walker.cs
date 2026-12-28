@@ -345,24 +345,101 @@ namespace SkyDesk {
    if(!Supported()){vy=0;Set("fall",1000);return;}
    if(elapsed>=duration)Next();
   }
+  float[] SalutePose(){
+    var pose=new List<float>();
+    foreach(string name in new[]{"body","head","armL","armR","elbowL","elbowR","legL","legR"}){
+      var bone=LiveRig.Rig.FindBone("[base]"+name);
+      if(bone!=null)pose.AddRange(new[]{bone.WorldX,bone.WorldY,bone.A,bone.B,bone.C,bone.D});
+    }
+    if(LiveRig.Rig.Entry.id=="saintess"){
+      var hand=LiveRig.Rig.FindBone("S_handL");
+      pose.AddRange(new[]{hand.WorldX,hand.WorldY,hand.A,hand.B});
+    }
+    if(pose.Count<24)throw new Exception("missing salute bones");
+    return pose.ToArray();
+  }
   internal void CheckSalute(){
     Home();Do("salute");
-    double clip=LiveRig.Rig.AnimationDuration;
-    if(clip<=0||!LiveRig.Rig.AnimationName.StartsWith("salute"))throw new Exception("salute clip");
-    int[] start=(int[])LiveRig.Rig.Surface.Pixels.Clone();
+    var rig=LiveRig.Rig;
+    double clip=rig.AnimationDuration;
+    if(clip<=0||!rig.AnimationName.StartsWith("salute"))throw new Exception("salute clip");
+    var start=SalutePose();
     Step(clip/PlaybackRate);Paint();
-    int[] end=(int[])LiveRig.Rig.Surface.Pixels.Clone();
-    if(LiveRig.Rig.Surface.Ink.IsEmpty||System.Linq.Enumerable.SequenceEqual(start,end))
+    var end=SalutePose();
+    if(rig.Surface.Ink.IsEmpty||System.Linq.Enumerable.SequenceEqual(start,end))
       throw new Exception("salute returned to first frame");
+    int offsetX=LiveRig.VisibleLeft-rig.Surface.Ink.X,offsetY=LiveRig.VisibleTop-rig.Surface.Ink.Y;
+    bool hana=rig.Entry.id=="hana";
+    var prop=rig.FindBone(rig.Entry.assetName=="hana_beachball"?"ball":"firefly");
+    if(hana&&prop==null)throw new Exception("missing Hana accessory");
+    var frame=new int[LiveRig.Width*LiveRig.Height];
+    LiveRig.Image.CopyPixels(frame,LiveRig.Width*4,0);
+    var next=new int[frame.Length];
+    int changed=0;
     for(int i=0;i<14;i++){
+      float x=hana?prop.WorldX:0,y=hana?prop.WorldY:0;
       Step(.1);Paint();
-      if(action!="salute"||!System.Linq.Enumerable.SequenceEqual(end,LiveRig.Rig.Surface.Pixels))
+      if(action!="salute"||!System.Linq.Enumerable.SequenceEqual(end,SalutePose())||
+         offsetX!=LiveRig.VisibleLeft-rig.Surface.Ink.X||offsetY!=LiveRig.VisibleTop-rig.Surface.Ink.Y)
         throw new Exception("salute did not hold "+i);
+      if(hana){
+        LiveRig.Image.CopyPixels(next,LiveRig.Width*4,0);
+        if((x!=prop.WorldX||y!=prop.WorldY)&&!System.Linq.Enumerable.SequenceEqual(frame,next))changed++;
+        var swap=next;next=frame;frame=swap;
+      }
     }
+    if(hana&&changed<10)throw new Exception("frozen accessory "+rig.Entry.assetName+" "+changed);
     Step(.11);Paint();if(action!="idle"||LiveRig.LastMode!="idle")throw new Exception("salute timeout");
     Do("salute");Step(.1);Paint();Do("idle");
     if(action!="idle"||LiveRig.LastMode!="idle")throw new Exception("salute interruption");
-    Report+=" | "+LiveRig.Rig.Entry.assetName+" salute once + 1.5s hold + idle OK";
+    Report+=" | "+rig.Entry.assetName+" salute once + 1.5s hold + idle OK"+(hana?", moving accessory "+changed+"/14":"");
+  }
+  internal void CheckSeated(){
+    Home();
+    var rig=LiveRig.Rig;
+    foreach(string mode in new[]{"sit","eat"}){
+      Do(mode);
+      int dx=LiveRig.VisibleLeft-rig.Surface.Ink.X,dy=LiveRig.VisibleTop-rig.Surface.Ink.Y;
+      double floor=Y;
+      int frames=mode=="sit"?241:102;
+      for(int i=0;i<frames;i++){
+        if(i>0)Step(1.0/21);
+        Paint();
+        int contact=rig.Surface.Support(Raster.X-10,20,5,180)+dy;
+        if(Y!=floor||action!=mode||rig.Surface.Ink.IsEmpty||Math.Abs(contact-LiveRig.Foot)>5||
+           dx!=LiveRig.VisibleLeft-rig.Surface.Ink.X||dy!=LiveRig.VisibleTop-rig.Surface.Ink.Y)
+          throw new Exception("seated contact "+rig.Entry.assetName+" "+mode+" "+i+" "+contact);
+      }
+    }
+    Do("idle");Report+=" | sit/eat 343 frames, fixed contact OK";
+  }
+  // Test the body contact, not the tip of Hana's flower or the bouncing ball.
+  internal void CheckSleep(){
+    int oldZoom=Zoom;
+    int[] frame=new int[LiveRig.Width*LiveRig.Height];
+    for(int level=1;level<=5;level++){
+      Zoom=level;Home();Resize();
+      double floor=Y;
+      Do("sleep");
+      int baseline=LiveRig.SleepBaseline,center=LiveRig.SleepCenter;
+      for(int i=0;i<105;i++){
+        Step(1.0/21);Paint();
+        LiveRig.Image.CopyPixels(frame,LiveRig.Width*4,0);
+        int bottom=-1;
+        for(int y=LiveRig.Foot+6;y>=LiveRig.Foot-6&&bottom<0;y--)
+          for(int x=LiveRig.Width/2+20;x<LiveRig.Width/2+40;x++)
+            if(((uint)frame[y*LiveRig.Width+x]>>24)>=192){bottom=y+1;break;}
+        if(Math.Abs(bottom-LiveRig.Foot)>3||action!="sleep"||Y!=floor||
+           baseline!=LiveRig.SleepBaseline||center!=LiveRig.SleepCenter)
+          throw new Exception("sleep contact "+level+" / "+i+" / "+bottom);
+        if(level==3&&i==14)App.Snap(this,"hana-sleep");
+      }
+      lastTap=-10; // Step advances the pose clock, not the wall-clock triple-tap timer.
+      Tap();if(action!="happy"||Y!=floor)throw new Exception("wake");
+      Do("idle");if(Y!=floor||LiveRig.LastMode!="idle"||hop.Y!=0)throw new Exception("wake position");
+    }
+    Zoom=oldZoom;Home();Resize();
+    Report+=" | Hana sleep contact + wake 525 frames / 5 zoom levels OK";
   }
   internal void CheckCaptions(){
     int frames=0;var originalZoom=Zoom;

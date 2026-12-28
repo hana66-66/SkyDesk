@@ -20,7 +20,7 @@ using D=System.Drawing;
 
 [assembly: AssemblyTitle("桌上浮游城")]
 [assembly: AssemblyProduct("桌上浮游城 · 旅馆")]
-[assembly: AssemblyVersion("0.4.3.0")]
+[assembly: AssemblyVersion("0.4.4.0")]
 namespace SkyDesk {
  public sealed class Person:System.ComponentModel.INotifyPropertyChanged {
   public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
@@ -181,6 +181,17 @@ namespace SkyDesk {
     if(stageFace.ScaleX!=mirror)stageFace.ScaleX=mirror;
     double half=Math.Max(live.Width*.5-live.VisibleLeft,live.VisibleLeft+live.VisibleWidth-live.Width*.5);
     double above=Math.Max(1,live.Foot-live.VisibleTop), below=Math.Max(1,live.VisibleTop+live.VisibleHeight-live.Foot);
+    // Allow for the full path of Hana's orb or volleyball up front. Otherwise
+    // a new high point of the ball shrinks the preview during a held pose.
+    if(live.Rig.Entry.assetName=="hana"||live.Rig.Entry.assetName=="hana_beachball"){
+      if(live.LastMode=="salute"){
+        half=Math.Max(half,76);above=Math.Max(above,104);
+      }else if(live.LastMode=="idle"||live.LastMode=="sit"||live.LastMode=="eat"||live.LastMode=="sleep"){
+        bool sleeping=live.LastMode=="sleep";
+        if(live.Rig.Entry.assetName=="hana_beachball")above=Math.Max(above,sleeping?160:142);
+        else half=Math.Max(half,sleeping?90:84);
+      }
+    }
     double fit=Math.Min(91/Math.Max(1,half),Math.Min(144/above,23/below));
     if(preview.Source!=live.Image||stagePose!=label||stageScale>fit){
       bool restart=preview.Source!=live.Image||stagePose!=label;stagePose=label;
@@ -414,9 +425,17 @@ namespace SkyDesk {
      pet.Tests();
      pet.CheckSalute();
      CheckVoiceUI();
-     Select(All.Single(p=>p.Id=="hana"));Wear(current.Dresses.Single(d=>d.code=="hana_beachball"));
+     Select(All.Single(p=>p.Id=="hana"));
+     Wear(current.Dresses.First(d=>d.Entry==current.Local&&d.skin=="hana_5"));
      pet.CheckSalute();
+     pet.CheckSeated();
+     Wear(current.Dresses.Single(d=>d.code=="hana_beachball"));
+     pet.CheckSalute();
+     pet.CheckSeated();
+     pet.CheckSleep();
      pet.CheckCaptions();
+     Select(All.Single(p=>p.Id=="saintess"));
+     pet.CheckSalute();
      pet.Hide();
      Select(All.Single(p=>p.Id=="vampire_lord"));
      styles.SelectedIndex=wearable.FindIndex(d=>d.skin=="metamorph");pet.Do("gift");

@@ -21,7 +21,7 @@ namespace SkyDesk
         readonly Atlas atlas;
         Skeleton active;
         string lastPose,lastFace,selectedSkin;
-        float clock, foot, maxH, maxW;
+        float clock, foot, maxH, maxW, sleepTilt;
         Spine.Animation body,emotion,sub;
         public Texture2D Surface {get; private set;}
         public string ActionName { get {return body!=null?body.Name:"";} }
@@ -108,27 +108,99 @@ namespace SkyDesk
             else if(pose=="question")body=Find(d,facing,"question","embarrassed","nod","idle");
             else if(pose=="eat")body=Find(d,facing,"eat","seat","idle");
             else if(pose=="dance")body=Find(d,facing,"dance","dance2","victory","idle");
+            else if(pose=="salute")body=Find(d,facing,"salute","nod","clap","happy","victory","idle");
             else if(pose=="jump")body=Find(d,facing,"jump","victory","dance","idle");
             else if(pose=="run")body=Find(d,facing,"run","walk","idle");
             else body=Find(d,facing,pose,"idle");
             if(pose=="sleep")emotion=Find(d,facing,"[emo]sleep","[emo]sleep_deep","[emo]tired","[emo]idle");
             else if(pose=="drag")emotion=Find(d,facing,"[emo]suprise","[emo]surprise","[emo]scared","[emo]damaged","[emo]idle");
             else if(pose=="question")emotion=Find(d,facing,"[emo]suprise","[emo]surprise","[emo]embarrassed","[emo]idle");
-            else if(pose=="clap"||pose=="dance"||pose=="eat"||pose=="nod"||pose=="jump")emotion=Find(d,facing,"[emo]smile","[emo]idle");
+            else if(pose=="clap"||pose=="dance"||pose=="eat"||pose=="nod"||pose=="jump"||pose=="salute")emotion=Find(d,facing,"[emo]smile","[emo]idle");
             else emotion=Find(d,facing,"[emo]idle");
             sub=Find(d,facing,"[sub]idle");
-            clock=0;lastPose=pose;lastFace=facing;maxH=0;maxW=0;
+            // Clara's idle track also keys her body and the guardian's saluting arm.
+            // Filter the local layer only, retaining animated props and the original clip.
+            if(pose=="salute"&&entry.id=="saintess"&&body!=null&&sub!=null)
+            {
+                var tracks=sub.Timelines.FindAll(t=>{
+                    var bone=t as IBoneTimeline;
+                    return bone==null||(!body.HasTimeline(t.PropertyId)&&
+                        !d.Bones.Items[bone.BoneIndex].Name.StartsWith("[base]",StringComparison.Ordinal));
+                });
+                if(tracks.Count!=sub.Timelines.Count)sub=new Spine.Animation(sub.Name,tracks,sub.Duration);
+            }
+            clock=0;lastPose=pose;lastFace=facing;maxH=0;maxW=0;sleepTilt=0;
+        }
+        // The Unity surface has twice the desktop resolution and grows upwards.
+        // Count solid pixels across a strip to ignore stray hair tips and effects.
+        int SupportRow(int left,int right,int required,int minAlpha=192)
+        {
+            for(int y=minY;y<=maxY;y++)
+            {
+                int count=0;
+                for(int x=left;x<right;x++)
+                    if(pixels[y*Dim+x].a>=minAlpha&&++count==required)return y;
+            }
+            return -1;
+        }
+        void Sample(float time)
+        {
+            active.SetToSetupPose();
+            bool salute=lastPose=="salute"&&body!=null;
+            float poseTime=salute?Mathf.Min(time,body.Duration):time;
+            body?.Apply(active,0,poseTime,!salute,null,1,MixBlend.Replace,MixDirection.In);
+            emotion?.Apply(active,0,poseTime,true,null,1,MixBlend.Replace,MixDirection.In);
+            sub?.Apply(active,0,time,true,null,1,MixBlend.Replace,MixDirection.In);
+            DrawSkeleton();
         }
         public void Render(string pose,string facing,float delta,bool upload=true)
         {
             if(facing!="side"&&!rigs.ContainsKey(facing)&&!File.Exists(entry.SkeletonPath(facing)))facing="side";
-            if(lastPose!=pose||lastFace!=facing)Bind(pose,facing);
+            bool start=lastPose!=pose||lastFace!=facing;
+            if(start)Bind(pose,facing);
             clock+=delta;
-            active.SetToSetupPose();
-            body?.Apply(active,0,clock,true,null,1,MixBlend.Replace,MixDirection.In);
-            emotion?.Apply(active,0,clock,true,null,1,MixBlend.Replace,MixDirection.In);
-            sub?.Apply(active,0,clock,true,null,1,MixBlend.Replace,MixDirection.In);
+            bool settle=start&&(pose=="seat"||pose=="eat"||pose=="salute");
+            Sample(settle?0:clock);
+            if(settle)
+            {
+                // Anchor the torso at time zero, independent of frame rate or swinging props.
+                int support=SupportRow(Centre-20,Centre+20,10,180);
+                int offset=pose=="seat"?2:pose=="eat"?4:0;
+                int depth=pose=="eat"?4:12;
+                foot=support<0?Baseline:Mathf.Clamp(support+offset,Baseline-depth,Baseline);
+                if(clock!=0)Sample(clock);
+            }
+            else if(start&&pose=="sleep"&&PixelCount>0)
+            {
+                // Measure once so breathing and moving accessories cannot shift the anchor.
+                if(ActionName=="sleep_side")
+                {
+                    int head=SupportRow(Centre-64,Centre-16,10);
+                    int legs=SupportRow(Centre+24,Centre+72,10);
+                    if(head>=0&&legs>head+8)
+                    {
+                        sleepTilt=Mathf.Min(20,Mathf.Atan((legs-head-8)/88f)*Mathf.Rad2Deg);
+                        DrawSkeleton();
+                    }
+                }
+                int support=SupportRow(minX,maxX+1,72);
+                foot=Math.Min(minY+16,support<0?maxY:support);
+            }
+            else if(maxH==0)foot=Bounds.yMin;
+            maxH=Mathf.Max(maxH,Bounds.yMax-foot);
+            maxW=Mathf.Max(maxW,Bounds.width);
+            if(upload)
+            {
+                if(Surface==null) Surface=new Texture2D(Dim,Dim,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
+                Surface.SetPixels32(pixels);Surface.Apply(false,false);
+            }
+        }
+        void DrawSkeleton()
+        {
+            float rotation=active.RootBone.Rotation;
+            active.RootBone.Rotation=rotation-sleepTilt;
             active.UpdateWorldTransform();
+            active.RootBone.Rotation=rotation;
             Array.Clear(pixels,0,pixels.Length);
             PixelCount=0; minX=Dim;maxX=-1;minY=Dim;maxY=-1;
             for(int i=0;i<active.DrawOrder.Count;i++)
@@ -140,14 +212,6 @@ namespace SkyDesk
             }
             clip.ClipEnd();
             Bounds=PixelCount==0?Rect.zero:new Rect(minX,minY,maxX-minX+1,maxY-minY+1);
-            if(maxH==0||pose=="sleep"||pose=="eat"||pose=="seat")foot=Bounds.yMin;
-            maxH=Mathf.Max(maxH,Bounds.yMax-foot);
-            maxW=Mathf.Max(maxW,Bounds.width);
-            if(upload)
-            {
-                if(Surface==null) Surface=new Texture2D(Dim,Dim,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
-                Surface.SetPixels32(pixels);Surface.Apply(false,false);
-            }
         }
 
         int minX,maxX,minY,maxY;
