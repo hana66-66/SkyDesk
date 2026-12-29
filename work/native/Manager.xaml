@@ -1,4 +1,4 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   Width="826" Height="656" ResizeMode="NoResize" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
   WindowStartupLocation="CenterScreen" Title="桌上浮游城 · 旅馆" FontFamily="Microsoft YaHei UI" FontSize="13"
   Foreground="#243357" UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display">
@@ -104,7 +104,7 @@
         <Grid Margin="19,0,12,0">
           <Path HorizontalAlignment="Left" VerticalAlignment="Center" Fill="#FFCE65" Stretch="Uniform" Width="26" Height="27" Data="M0,2 L4,2 4,6 7,6 7,3 9,3 9,0 12,0 12,3 14,3 14,6 17,6 17,2 21,2 21,11 19,11 19,15 2,15 2,11 0,11 Z M2,17 L19,17 19,19 2,19 Z"/>
           <TextBlock Text="桌上浮游城" FontWeight="Bold" FontSize="19" Foreground="White" VerticalAlignment="Center" Margin="38,0,0,0"/>
-          <TextBlock Text="旅馆    /    DEMO 04.5" FontSize="12" Foreground="#C0D2F5" Margin="157,2,0,0" VerticalAlignment="Center"/>
+          <TextBlock Text="旅馆    /    DEMO 04.6" FontSize="12" Foreground="#C0D2F5" Margin="157,2,0,0" VerticalAlignment="Center"/>
           <Button x:Name="Library" Content="坎公资源库   ↗" HorizontalAlignment="Right" Margin="0,0,49,0" Foreground="#F6F8FF" Background="#344773" Width="122"/>
           <Button x:Name="Hide" Content="×" ToolTip="收起到托盘" FontFamily="Segoe UI" FontSize="22" Foreground="White" Background="#344773" HorizontalAlignment="Right" Padding="0,-3,0,0" Width="32"/>
         </Grid>
@@ -159,7 +159,7 @@
                 <Button x:Name="Favorite" Background="#3A538F" Content="☆" Foreground="White" Height="29" Padding="7,2"/>
               </StackPanel>
               <Canvas x:Name="Stage" HorizontalAlignment="Right" Width="195" Height="180" ClipToBounds="True">
-                <Ellipse Width="88" Height="12" Canvas.Left="54" Canvas.Top="147" Fill="#5522315F"/>
+                <Ellipse x:Name="StageShadow" Width="88" Height="12" Canvas.Left="54" Canvas.Top="147" Fill="#5522315F"/>
                 <Image x:Name="Preview" RenderOptions.BitmapScalingMode="NearestNeighbor" Stretch="Fill"/>
                 <TextBlock x:Name="PoseText" FontSize="11" Foreground="White" Canvas.Top="158" TextAlignment="Center" Width="195"/>
               </Canvas>
@@ -192,6 +192,7 @@
           </Grid>
           <UniformGrid Rows="1" Grid.Row="5" Margin="0,0,-16,2">
             <CheckBox x:Name="Perch" Content="停在窗沿"/><CheckBox x:Name="Quiet" Content="全屏隐藏"/><CheckBox x:Name="Through" Content="鼠标穿透"/><CheckBox x:Name="LockPos" Content="原地待机"/>
+            <CheckBox x:Name="AutoStart" Content="开机自启"/>
           </UniformGrid>
           <Border Grid.Row="6" Background="#EDF2FC" CornerRadius="6" Padding="11,0">
             <TextBlock x:Name="Tips" Foreground="#4D6085" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap" LineHeight="18"/>

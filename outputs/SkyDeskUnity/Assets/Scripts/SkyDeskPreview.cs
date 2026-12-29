@@ -396,8 +396,10 @@ namespace SkyDesk
             try
             {
                 Fill(R(0,0,592,294),Stage);
-                Fill(R(0,Motion.Floor,592,28),Selected);
-                Fill(R(0,Motion.Floor,592,2),Mint);
+                float fit=portrait?.Fit(scale)??scale;
+                float floor=portrait?.PlatformY(fit)??Motion.Floor;
+                Fill(R(0,floor,592,294-floor),Selected);
+                Fill(R(0,floor,592,2),Mint);
                 if(portrait==null||problem.Length>0)
                 {
                     Text(R(14,105,565,32),Fit(problem,15,560),15,Gold,true);
@@ -407,9 +409,11 @@ namespace SkyDesk
                 Text(R(15,8,300,25),portrait.ActionName,14,Mint);
                 Text(R(15,34,325,20),"皮肤   "+portrait.SkinName,12,Muted);
                 if(Button(R(475,12,31,27),"−"))scale=Mathf.Max(.5f,scale-.25f);
-                Text(R(506,12,41,27),(portrait.Fit(scale)*4).ToString("0.#")+"×",14,Ink,true);
+                Text(R(506,12,41,27),(fit*4).ToString("0.#")+"×",14,Ink,true);
                 if(Button(R(547,12,31,27),"+"))scale=Mathf.Min(1.25f,scale+.25f);
-                float fit=portrait.Fit(scale);
+                bool mirror=motion.Direction<0&&portrait.CurrentFacing=="side";
+                portrait.Limits(fit,mirror,out float left,out float right);
+                motion.SetLimits(left,right);
                 Rect rect=portrait.HitArea(motion,fit);
                 var ev=Event.current;
                 int id=GUIUtility.GetControlID(FocusType.Passive);
@@ -435,11 +439,10 @@ namespace SkyDesk
                         motion.Release();held=GUIUtility.hotControl=0;ev.Use();
                     }
                 }
-                Fill(R(motion.X-33*fit,Motion.Floor-4,66*fit,4),new Color(.09f,.125f,.2f,.5f));
+                Fill(R(motion.X-33*fit,floor-4,66*fit,4),new Color(.09f,.125f,.2f,.5f));
                 if(Event.current.type==EventType.Repaint)
                 {
                     var target=portrait.Placement(motion,fit);
-                    bool mirror=motion.Direction<0&&portrait.CurrentFacing=="side";
                     GUI.DrawTextureWithTexCoords(target,portrait.Surface,mirror?R(1,0,-1,1):R(0,0,1,1),true);
                 }
             }

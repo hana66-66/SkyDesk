@@ -107,9 +107,16 @@ namespace SkyDesk
         public string Facing { get; private set; }
         public string PoseFacing { get { return Dragging || Airborne ? "side" : Facing; } }
         float vy, grabX, grabY;
+        float left=Left,right=Right;
+        public void SetLimits(float minX,float maxX)
+        {
+            left=minX;right=maxX;
+            X=Mathf.Clamp(X,left,right);
+        }
         public Motion() { Reset(); }
         public void Reset()
         {
+            left=Left;right=Right;
             X=235; Y=Floor; Direction=1; Dragging=false; vy=0f; Set("idle","front");
         }
         public void Set(string mood, string facing="side") { Mood=mood; Facing=facing; }
@@ -121,7 +128,7 @@ namespace SkyDesk
         public void Move(float x,float y)
         {
             if(!Dragging)return;
-            X=Mathf.Clamp(x-grabX,Left,Right);
+            X=Mathf.Clamp(x-grabX,left,right);
             Y=Mathf.Clamp(y-grabY,Top,Floor);
         }
         public void Release(){Dragging=false;}
@@ -138,7 +145,7 @@ namespace SkyDesk
             }
             if(Facing!="side"||(Mood!="walk"&&Mood!="run"))return;
             X+=Direction*(Mood=="walk"?74:152)*dt*PlaybackRate;
-            if(X<=Left||X>=Right){X=Mathf.Clamp(X,Left,Right);Direction*=-1;}
+            if(X<=left||X>=right){X=Mathf.Clamp(X,left,right);Direction*=-1;}
         }
     }
 }

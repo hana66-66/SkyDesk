@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
@@ -20,7 +20,7 @@ using D=System.Drawing;
 
 [assembly: AssemblyTitle("桌上浮游城")]
 [assembly: AssemblyProduct("桌上浮游城 · 旅馆")]
-[assembly: AssemblyVersion("0.4.5.0")]
+[assembly: AssemblyVersion("0.4.6.0")]
 namespace SkyDesk {
  public sealed class Person:System.ComponentModel.INotifyPropertyChanged {
   public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
@@ -56,8 +56,8 @@ namespace SkyDesk {
   static ComboBox styles,faces;
   static Image preview;
   static readonly ScaleTransform stageFace=new ScaleTransform();
-  static double stageScale;
-  static string stagePose;
+
+
   static string marked;
   static void MarkAction(string name){
     if(marked==name)return;
@@ -179,28 +179,17 @@ namespace SkyDesk {
     if(live==null){preview.Source=null;Text("PoseText").Text="PNG";MarkAction(null);return;}
     if(live.Rig.SideOnly)label+=" · 变身仅支持侧面";
     if(stageFace.ScaleX!=mirror)stageFace.ScaleX=mirror;
-    double half=Math.Max(live.Width*.5-live.VisibleLeft,live.VisibleLeft+live.VisibleWidth-live.Width*.5);
-    double above=Math.Max(1,live.Foot-live.VisibleTop), below=Math.Max(1,live.VisibleTop+live.VisibleHeight-live.Foot);
-    // Allow for the full path of Hana's orb or volleyball up front. Otherwise
-    // a new high point of the ball shrinks the preview during a held pose.
-    if(live.Rig.Entry.assetName=="hana"||live.Rig.Entry.assetName=="hana_beachball"){
-      if(NativeRig.HoldsLastPose(live.LastMode)){
-        half=Math.Max(half,76);above=Math.Max(above,104);
-      }else if(live.LastMode=="idle"||live.LastMode=="sit"||live.LastMode=="eat"||live.LastMode=="sleep"){
-        bool sleeping=live.LastMode=="sleep";
-        if(live.Rig.Entry.assetName=="hana_beachball")above=Math.Max(above,sleeping?160:142);
-        else half=Math.Max(half,sleeping?90:84);
-      }
-    }
-    double fit=Math.Min(91/Math.Max(1,half),Math.Min(144/above,23/below));
-    if(preview.Source!=live.Image||stagePose!=label||stageScale>fit){
-      bool restart=preview.Source!=live.Image||stagePose!=label;stagePose=label;
-      preview.Source=live.Image;
+    if(preview.Source!=live.Image){
+      // Fit the whole costume once. A passing effect must not resize the hero.
+      var b=live.Bounds;
       double ratio=Math.Min(1.75,Math.Min(135.0/live.Rig.Standing.Height,156.0/live.Rig.Standing.Width));
-      stageScale=ratio=Math.Min(restart?ratio:stageScale,fit);
+      ratio=Math.Min(ratio,Math.Min(91.0/b.Radius,149.0/(b.Above+b.Below)));
+      double ground=Math.Min(151,156-b.Below*ratio);
+      preview.Source=live.Image;
       preview.Width=live.Width*ratio;preview.Height=live.Height*ratio;
       Canvas.SetLeft(preview,97.5-preview.Width*.5);
-      Canvas.SetTop(preview,151-ratio*live.Foot);
+      Canvas.SetTop(preview,ground-ratio*live.Foot);
+      Canvas.SetTop(Find<System.Windows.Shapes.Ellipse>("StageShadow"),ground-4);
     }
     if(Text("PoseText").Text!=label)Text("PoseText").Text=label;
     if(live.LastMode.Length!=0&&(!String.Equals(marked,live.LastMode,StringComparison.OrdinalIgnoreCase)))
@@ -233,7 +222,7 @@ namespace SkyDesk {
       worn=d;pet.Script=script;
       pet.Change(p,custom,live);
       current=p;ConfigureView();Save();
-      if(choice!=null)pet.Speak("outfit");else pet.Speak("select");
+      if(choice!=null)pet.Speak("outfit");else if(!trayStart)pet.Speak("select");
       if(bookOpen)DrawBook();
       if(wardrobeOpen&&choice==null){wardrobeTab=current.HasEpic?2:current.Dresses.Any(x=>!x.Base)?1:0;DrawClothes();}
     }catch(Exception ex){
@@ -292,6 +281,7 @@ namespace SkyDesk {
   }
   internal static void ZoomBy(int step){Find<Slider>("Zoom").Value=Math.Min(5,Math.Max(1,pet.Zoom+step));}
   internal static void Open(){
+    RefreshLogin();
     if(voiceFilter!=null)UpdateVoiceFilter();
     if(bookOpen)DrawBook();
     if(!hub.IsVisible)hub.Show();
@@ -323,7 +313,7 @@ namespace SkyDesk {
     if(arranging||pet==null||pet.LiveRig==null||styles.SelectedIndex<0)return;
     Wear(styles.SelectedItem as Dress);
    };
-   SetupWardrobe();pet=new Walker();SetupVoice();
+   SetupWardrobe();pet=new Walker();SetupVoice();SetupLogin();
    pet.Fixed=Read("fixed")=="1";
    int v;if(int.TryParse(Read("zoom"),out v))pet.Zoom=Math.Min(5,Math.Max(1,v));
    pet.Perch=Read("perch","1")=="1";pet.Quiet=Read("quiet","1")=="1";pet.Through=Read("through")=="1";
@@ -366,12 +356,13 @@ namespace SkyDesk {
      voiceMenu=new Forms.ToolStripMenuItem("角色语音"){Checked=pet.Player.Enabled};
      voiceMenu.Click+=(s,e)=>Find<CheckBox>("VoiceEnabled").IsChecked=!pet.Player.Enabled;
      m.Items.Add(voiceMenu);
+     AddLoginMenu(m);
      m.Items.Add("恢复鼠标交互",null,(s,e)=>{pet.SetThrough(false);Find<CheckBox>("Through").IsChecked=false;Describe();Save();});
      m.Items.Add("退出桌上浮游城",null,(s,e)=>Quit());tray.ContextMenuStrip=m;
      tray.MouseClick+=(s,e)=>{if(e.Button==Forms.MouseButtons.Left)Open();};
    }
    if(Test)StillThumbs();Filter(0);Select(current);if(!Test)Thumbs();
-   if(pet.Script.Count==0)pet.Say("右键打开旅馆",4);
+   if(!trayStart&&pet.Script.Count==0)pet.Say("右键打开旅馆",4);
    if(!Test){if(!trayStart)Open();}else {hub.WindowStartupLocation=WindowStartupLocation.Manual;hub.Left=-28000;hub.Top=-28000;hub.ShowActivated=false;hub.ShowInTaskbar=false;hub.Show();}
   }
   internal static void Snap(FrameworkElement target,string name){
@@ -476,10 +467,10 @@ namespace SkyDesk {
     Test=args.Length==2&&args[0]=="--test";if(Test)TestPath=Path.GetFullPath(args[1]);
     bool first;
     using(wake=new EventWaitHandle(false,EventResetMode.AutoReset,Test?null:@"Local\SkyDeskDemo_2_B50822",out first)){
-     if(!first){wake.Set();return 0;}
+     if(!first){if(!trayStart)wake.Set();return 0;}
      try{
       var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
-      ReadCatalog();Load();Setup();
+      ReadCatalog();Load();Setup();trayStart=false;
       if(Test)app.Dispatcher.BeginInvoke(new Action(RunTest),DispatcherPriority.ApplicationIdle);
       else{
        var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(430)};

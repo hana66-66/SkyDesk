@@ -21,7 +21,7 @@ try{
   if($LASTEXITCODE){throw 'Ledges test failed'}
   if($Full){
     Copy-Item -LiteralPath work\native\spine-csharp.dll -Destination $PSScriptRoot -Force
-    & $cc /nologo /codepage:65001 /optimize+ /platform:x64 /r:work\native\spine-csharp.dll "/r:$wpf\WindowsBase.dll" "/r:$wpf\PresentationCore.dll" "/r:$wpf\PresentationFramework.dll" /r:System.Xaml.dll /r:System.Web.Extensions.dll /out:work\tests2\LiveAudit.exe work\native\NativeRig.cs work\native\Live.cs work\liveaudit\LiveAudit.cs
+    & $cc /nologo /codepage:65001 /optimize+ /platform:x64 /r:work\native\spine-csharp.dll "/r:$wpf\WindowsBase.dll" "/r:$wpf\PresentationCore.dll" "/r:$wpf\PresentationFramework.dll" /r:System.Xaml.dll /r:System.Web.Extensions.dll /resource:work\native\placement.tsv,placement /out:work\tests2\LiveAudit.exe work\native\NativeRig.cs work\native\Live.cs work\liveaudit\LiveAudit.cs
     if($LASTEXITCODE){throw 'Audit compilation failed'}
     & .\work\tests2\LiveAudit.exe "$root\outputs\桌上浮游城\角色素材" 30 "$PSScriptRoot\audit" | Tee-Object -FilePath "$PSScriptRoot\audit.txt"
     if($LASTEXITCODE){throw 'Render test failed'}

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -59,7 +59,11 @@ namespace SkyDesk {
   Dictionary<D.Bitmap,BitmapSource> pictures=new Dictionary<D.Bitmap,BitmapSource>();
   Person who;
   double dpi=1;
-  int sw,sh,foot;
+  int sw,sh,foot,edgeRadius,topClearance;
+  // A stationary character keeps the same anchor across all clips and both mirrors.
+  // Keep sw and foot for grip, ledge contact, jump height and caption measurements.
+  double SideMargin { get { return Math.Min(work.Width*.5,Math.Max(sw*.5,edgeRadius)); } }
+  int UpperMargin { get { return Math.Min(work.Height,Math.Max(foot,topClearance)); } }
   D.Rectangle bounds,work;
   List<D.Rectangle> platforms=new List<D.Rectangle>();
   readonly Stopwatch watch=Stopwatch.StartNew();
@@ -137,7 +141,7 @@ namespace SkyDesk {
   }
   public void Home(){
     var screen=Forms.Screen.PrimaryScreen;bounds=screen.Bounds;work=Area(screen);
-    X=work.Right-Math.Max(170*dpi,sw/2+20);Y=work.Bottom;direction=-1;
+    X=work.Right-Math.Max(170*dpi,SideMargin+20);Y=work.Bottom;direction=-1;Clamp();
     Player.Stop();Set("idle",3.4);vy=0;fxTime=0;Place();
   }
   public void Restore(int x,int y){
@@ -155,6 +159,7 @@ namespace SkyDesk {
   }
   public void RefreshVisual(){Paint();}
   public void Resize(){
+    edgeRadius=topClearance=0;
     if(HasPack){
       drawScale=Math.Min(Zoom,Math.Min(360*dpi/pack.Width,320*dpi/pack.Height));
       sw=(int)Math.Round(pack.Width*drawScale);sh=(int)Math.Round(pack.Height*drawScale);
@@ -165,6 +170,8 @@ namespace SkyDesk {
       var standing=LiveRig.Rig.Standing;
       sw=(int)Math.Ceiling((standing.Width+12)*drawScale);
       foot=(int)Math.Ceiling(standing.Height*drawScale);
+      edgeRadius=(int)Math.Ceiling(LiveRig.Bounds.Radius*drawScale)+2;
+      topClearance=(int)Math.Ceiling(LiveRig.Bounds.Above*drawScale)+2;
       anchor=(int)Math.Round(LiveRig.Foot*drawScale);
       sh=(int)Math.Round(LiveRig.Height*drawScale);
       image.Width=Math.Round(LiveRig.Width*drawScale)/dpi;
@@ -174,7 +181,7 @@ namespace SkyDesk {
     }
     // Reserve a constant height once per costume and zoom. Bone motion, airborne
     // accessories and the sprite's hop never participate in subtitle layout.
-    int headroom=foot+(int)Math.Ceiling(Math.Max(13*dpi,JumpHeight()*dpi));
+    int headroom=Math.Max(foot,topClearance)+(int)Math.Ceiling(Math.Max(13*dpi,JumpHeight()*dpi));
     // The ball peaks at 141 raster pixels above the feet in standing/sitting poses.
     if(LiveRig!=null&&LiveRig.Rig.Entry.assetName=="hana_beachball")headroom=Math.Max(headroom,(int)Math.Ceiling(142*drawScale));
     captionOffset=headroom+(int)Math.Ceiling(10*dpi);
@@ -195,8 +202,8 @@ namespace SkyDesk {
     if(captionClamp.Y!=dy/dpi)captionClamp.Y=dy/dpi;
   }
   void Clamp(){
-    X=Math.Max(work.Left+sw*.5,Math.Min(work.Right-sw*.5,X));
-    Y=Math.Max(work.Top+foot,Math.Min(work.Bottom,Y));
+    X=Math.Max(work.Left+SideMargin,Math.Min(work.Right-SideMargin,X));
+    Y=Math.Max(work.Top+UpperMargin,Math.Min(work.Bottom,Y));
   }
   void Place(){
    if(App.Test){ClampCaption();return;}
@@ -240,7 +247,8 @@ namespace SkyDesk {
     double lift=0;
     if(action=="jump"||action=="happy"){
       double phase=Math.Min(1,elapsed/(action=="jump"?.76:.49));
-      lift=-4*phase*(1-phase)*(action=="jump"?JumpHeight():13);
+      double available=Math.Max(0,Math.Round(Y)-work.Top-UpperMargin)/dpi;
+      lift=-4*phase*(1-phase)*Math.Min(available,action=="jump"?JumpHeight():13);
     }
     if(hop.Y!=lift)hop.Y=lift;
     bubble.Visibility=fxTime>0?Visibility.Visible:Visibility.Collapsed;
@@ -308,7 +316,7 @@ namespace SkyDesk {
   public void Check(){
    var monitor=Forms.Screen.FromPoint(new D.Point((int)X,(int)Y-1));
    bounds=monitor.Bounds;work=Area(monitor);Clamp();
-   platforms=Perch?Ledges.Find(work,foot):new List<D.Rectangle>();
+   platforms=Perch?Ledges.Find(work,UpperMargin):new List<D.Rectangle>();
    bool hide=Quiet&&!dragging&&!pressed&&Ledges.FullScreen(bounds);
    if(!App.Test&&hide!=paused){paused=hide;if(hide){Player.Stop();fxTime=0;Hide();}else Show();}
    if(!dragging && action!="fall" && !Supported()){vy=0;Set("fall",1000);}
@@ -340,7 +348,7 @@ namespace SkyDesk {
    }
    if(action=="walk"||action=="run"){
     X+=direction*motionDt*dpi*(39+Zoom*10)*(action=="run"?2.1:1);
-    if(X+sw*.5>=work.Right){direction=-1;Clamp();}else if(X-sw*.5<=work.Left){direction=1;Clamp();}
+    if(X+SideMargin>=work.Right){direction=-1;Clamp();}else if(X-SideMargin<=work.Left){direction=1;Clamp();}
    }
    if(!Supported()){vy=0;Set("fall",1000);return;}
    if(elapsed>=duration)Next();

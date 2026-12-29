@@ -14,7 +14,7 @@ try {
    [IO.File]::WriteAllText("$PSScriptRoot\bin\Spine-Runtimes-NOTICE.txt",$notice,[Text.Encoding]::UTF8)
  }
  Copy-Item -LiteralPath '..\voicecodec\SkyVoice.dll','..\voicecodec\SkyVoice-NOTICE.txt' -Destination bin -Force
- & $csc /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32manifest:App.manifest /win32icon:crown.ico /out:bin\桌上浮游城.exe /resource:special.json,dresses /resource:catalog.tsv,catalog /resource:Manager.xaml,manager /resource:crown.ico,icon "/r:$wpf\PresentationFramework.dll" "/r:$wpf\PresentationCore.dll" "/r:$wpf\WindowsBase.dll" /r:System.Xaml.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:spine-csharp.dll /r:System.Web.Extensions.dll App.cs Walker.cs Pack.cs Ledges.cs NativeRig.cs Live.cs LocalLines.cs Wardrobe.cs Voice.cs VoiceOutput.cs VoiceControls.cs
+ & $csc /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /win32manifest:App.manifest /win32icon:crown.ico /out:bin\桌上浮游城.exe /resource:special.json,dresses /resource:placement.tsv,placement /resource:catalog.tsv,catalog /resource:Manager.xaml,manager /resource:crown.ico,icon "/r:$wpf\PresentationFramework.dll" "/r:$wpf\PresentationCore.dll" "/r:$wpf\WindowsBase.dll" /r:System.Xaml.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:spine-csharp.dll /r:System.Web.Extensions.dll App.cs Login.cs Walker.cs Pack.cs Ledges.cs NativeRig.cs Live.cs LocalLines.cs Wardrobe.cs Voice.cs VoiceOutput.cs VoiceControls.cs
  if($LASTEXITCODE -ne 0){throw '构建失败'}
  Copy-Item -LiteralPath spine-csharp.dll -Destination bin -Force
 } finally {Pop-Location}

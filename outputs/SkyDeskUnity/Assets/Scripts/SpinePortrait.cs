@@ -21,7 +21,21 @@ namespace SkyDesk
         readonly Atlas atlas;
         Skeleton active;
         string lastPose,lastFace,selectedSkin;
-        float clock, foot, maxH, maxW, sleepTilt;
+        float clock, foot, sleepTilt, centreX;
+        readonly float upright;
+        struct Reach
+        {
+            public float left,right,above,below;
+            public void Include(float x,float y)
+            {
+                left=Math.Max(left,-x);right=Math.Max(right,x);
+                above=Math.Max(above,y);below=Math.Max(below,-y);
+            }
+        }
+        readonly Dictionary<string,Reach> paths=new Dictionary<string,Reach>();
+        Reach path;
+        string pathKey;
+        bool measured;
         Spine.Animation body,emotion,sub;
         public Texture2D Surface {get; private set;}
         public string ActionName { get {return body!=null?body.Name:"";} }
@@ -44,8 +58,14 @@ namespace SkyDesk
             if(entry.Atlas==null)throw new FileNotFoundException("未找到图集 "+entry.assetName);
             using (var reader=File.OpenText(entry.Atlas))
                 atlas=new Atlas(reader,Path.GetDirectoryName(entry.Atlas),this);
-            // Name the default skin from the same direction as the desktop runtime.
-            Rig("side");
+            // Derive a common standing contact from the same neutral pose and
+            // central strip as the desktop. Exclude low, animated accessories.
+            Bind("idle","side");
+            ApplyPose(.1f);
+            DrawSkeleton();
+            int support=SupportRow(Centre-28,Centre+28,12,190);
+            upright=entry.id=="hana"?minY:Math.Max(Baseline-4,Math.Max(minY,Math.Min(Baseline,support<0?Baseline:support)));
+            lastPose=lastFace=null;
         }
         public void Dispose()
         {
@@ -131,7 +151,9 @@ namespace SkyDesk
                 });
                 if(tracks.Count!=sub.Timelines.Count)sub=new Spine.Animation(sub.Name,tracks,sub.Duration);
             }
-            clock=0;lastPose=pose;lastFace=facing;maxH=0;maxW=0;sleepTilt=0;
+            clock=0;lastPose=pose;lastFace=facing;sleepTilt=0;
+            pathKey=pose+"/"+facing;
+            measured=paths.TryGetValue(pathKey,out path);
         }
         // The Unity surface has twice the desktop resolution and grows upwards.
         // Count solid pixels across a strip to ignore stray hair tips and effects.
@@ -145,7 +167,69 @@ namespace SkyDesk
             }
             return -1;
         }
-        void Sample(float time)
+        // Measured exceptions in Unity texture pixels (4 per Spine unit).
+        // Correct the specific pose, never the whole character or other skins.
+        int ContactOffset()
+        {
+            string key=entry.assetName;
+            if(lastFace=="front")
+            {
+                if(key=="eugene_batrider")return -16;
+                if(lastPose=="question")
+                {
+                    switch(key)
+                    {
+                        case "mecha_android_space":return 10;
+                        case "mecha_android_strider":case "villain_redhood_death_angel":return 6;
+                        case "mermaid_festival":return 4;
+                        case "mermaid":case "mermaid_seahorse_doll":
+                        case "mermaid_snowboard":case "mermaid_summer_beach":return 8;
+                    }
+                }
+            }
+            if(lastPose=="idle")
+            {
+                if((lastFace=="front"||lastFace=="back")&&
+                   (key=="robot_tanker_mecha"||key=="robot_tanker_three_times"))return -6;
+                if(lastFace=="front"&&(key=="robot_tanker"||key=="robot_tanker_raiden"||
+                   key=="robot_tanker_night_voyager"||key=="robot_tanker_infinite"))return -6;
+            }
+            if(lastFace!="side")return 0;
+            if(lastPose=="seat"||lastPose=="eat")
+            {
+                if(key=="cyborg_monk_darkness")return lastPose=="seat"?-18:-22;
+                if(key=="cyborg_monk_swan")return lastPose=="seat"?-22:-30;
+                if(key=="china_chef_mecha"&&lastPose=="eat")return -20;
+            }
+            if(lastPose=="walk"||lastPose=="run")
+            {
+                if(key=="invader_knight_mecha")return lastPose=="walk"?4:14;
+                if(key=="mecha_android_overload"||key=="mecha_android_courier")return lastPose=="walk"?8:6;
+                if(key=="china_chef_mecha"&&lastPose=="run")return 8;
+                if(lastPose=="walk")
+                {
+                    if(key=="mecha_android")return 8;
+                    if(key=="mecha_android_space")return 4;
+                    if(key=="mecha_android_summer")return 6;
+                }
+            }
+            if(lastPose!="sleep")return 0;
+            // Long weapons, hair or particles may hang below the sleeping body.
+            switch(entry.assetName)
+            {
+                case "librarian_3":return 32;
+                case "necromancer_space_owner":return 28;
+                case "shura":return 24;
+                case "fire_bishop_dark_flame_dragon":return 32;
+                case "fire_bishop_police":case "knife_succubus":
+                case "swindler_2":case "hand_princess":return 8;
+                case "fairy_plitvice":return 12;
+                case "bakeneko_boots":case "librarian_fireworks":case "future_knight":
+                case "adela_noble_saiyan":case "fire_harpy_mecha":return 14;
+                default:return 0;
+            }
+        }
+        void ApplyPose(float time)
         {
             active.SetToSetupPose();
             bool hold=HoldsPose(lastPose)&&body!=null;
@@ -153,24 +237,22 @@ namespace SkyDesk
             body?.Apply(active,0,poseTime,!hold,null,1,MixBlend.Replace,MixDirection.In);
             emotion?.Apply(active,0,poseTime,true,null,1,MixBlend.Replace,MixDirection.In);
             sub?.Apply(active,0,time,true,null,1,MixBlend.Replace,MixDirection.In);
-            DrawSkeleton();
         }
         public void Render(string pose,string facing,float delta,bool upload=true,bool restart=false)
         {
             if(facing!="side"&&!rigs.ContainsKey(facing)&&!File.Exists(entry.SkeletonPath(facing)))facing="side";
             bool start=restart||lastPose!=pose||lastFace!=facing;
-            if(start)Bind(pose,facing);
+            if(start){Bind(pose,facing);centreX=Centre;}
             clock+=delta;
-            bool settle=start&&(pose=="seat"||pose=="eat"||HoldsPose(pose));
-            Sample(settle?0:clock);
-            if(settle)
+            ApplyPose(start?0:clock);
+            DrawSkeleton();
+            if(start&&(pose=="seat"||pose=="eat"||HoldsPose(pose)))
             {
                 // Anchor the torso at time zero, independent of frame rate or swinging props.
                 int support=SupportRow(Centre-20,Centre+20,10,180);
                 int offset=pose=="seat"?2:pose=="eat"?4:0;
                 int depth=pose=="eat"?4:12;
                 foot=support<0?Baseline:Mathf.Clamp(support+offset,Baseline-depth,Baseline);
-                if(clock!=0)Sample(clock);
             }
             else if(start&&pose=="sleep"&&PixelCount>0)
             {
@@ -187,37 +269,44 @@ namespace SkyDesk
                 }
                 int support=SupportRow(minX,maxX+1,72);
                 foot=Math.Min(minY+16,support<0?maxY:support);
+                centreX=Bounds.xMin+Bounds.width*.5f;
             }
-            else if(maxH==0)foot=Bounds.yMin;
-            maxH=Mathf.Max(maxH,Bounds.yMax-foot);
-            maxW=Mathf.Max(maxW,Bounds.width);
+            else if(start)foot=upright;
+            if(start)foot+=ContactOffset();
+            if(start&&clock!=0){ApplyPose(clock);DrawSkeleton();}
             if(upload)
             {
                 if(Surface==null) Surface=new Texture2D(Dim,Dim,TextureFormat.RGBA32,false){filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
                 Surface.SetPixels32(pixels);Surface.Apply(false,false);
             }
         }
-        void DrawSkeleton()
+        void UpdateBones()
         {
             float rotation=active.RootBone.Rotation;
             active.RootBone.Rotation=rotation-sleepTilt;
             active.UpdateWorldTransform();
             active.RootBone.Rotation=rotation;
-            Array.Clear(pixels,0,pixels.Length);
-            PixelCount=0; minX=Dim;maxX=-1;minY=Dim;maxY=-1;
+        }
+        void DrawSkeleton(bool measure=false)
+        {
+            UpdateBones();
+            if(!measure){
+                Array.Clear(pixels,0,pixels.Length);
+                PixelCount=0; minX=Dim;maxX=-1;minY=Dim;maxY=-1;
+            }
             for(int i=0;i<active.DrawOrder.Count;i++)
             {
                 var slot=active.DrawOrder.Items[i];
                 if(slot.Attachment is ClippingAttachment mask&&slot.Bone.Active) {clip.ClipStart(slot,mask);continue;}
-                if(slot.Bone.Active&&slot.A>0)DrawSlot(slot);
+                if(slot.Bone.Active&&slot.A>0)DrawSlot(slot,measure);
                 clip.ClipEnd(slot);
             }
             clip.ClipEnd();
-            Bounds=PixelCount==0?Rect.zero:new Rect(minX,minY,maxX-minX+1,maxY-minY+1);
+            if(!measure)Bounds=PixelCount==0?Rect.zero:new Rect(minX,minY,maxX-minX+1,maxY-minY+1);
         }
 
         int minX,maxX,minY,maxY;
-        void DrawSlot(Slot slot)
+        void DrawSlot(Slot slot,bool measure)
         {
             float[] uv;int[] indices;int n; AtlasRegion texture;
             float a=slot.A,r=slot.R,g=slot.G,b=slot.B;
@@ -238,11 +327,26 @@ namespace SkyDesk
             }
             else return;
             if(a<=0)return;
+            // Atlas exports use a completely transparent one-pixel placeholder
+            // for hidden attachments, sometimes stretched across the whole rig.
+            if(texture.width==1&&texture.height==1)
+            {
+                var page=texture.page;
+                int index=(page.height-1-texture.y)*page.width+texture.x;
+                var source=(Color32[])page.rendererObject;
+                if((uint)index<source.Length&&source[index].a==0)return;
+            }
             var pos=xy;int length=indices.Length;
             if(clip.IsClipping)
             {
                 clip.ClipTriangles(xy,n,indices,length,uv);
                 pos=clip.ClippedVertices.Items;uv=clip.ClippedUVs.Items;length=clip.ClippedTriangles.Count;indices=clip.ClippedTriangles.Items;
+                n=clip.ClippedVertices.Count;
+            }
+            if(measure)
+            {
+                for(int i=0;i<n;i+=2)path.Include(Centre+pos[i]*Ppu-centreX,Baseline+pos[i+1]*Ppu-foot);
+                return;
             }
             bool additive=slot.Data.BlendMode==BlendMode.Additive;
             Color tint=new Color(r,g,b,a);
@@ -292,18 +396,53 @@ namespace SkyDesk
                 }
             }
         }
+        // Measure the attachment paths once per pose, without drawing pixels or
+        // uploading textures. A ball, familiar or cloak must not move the anchor.
+        void MeasurePath()
+        {
+            if(measured||active==null)return;
+            float duration=Math.Max(ActionDuration,Math.Max(emotion?.Duration??0,sub?.Duration??0));
+            // The layers can loop at different rates. Include their relative
+            // phases, even when the longest individual track lasts under 1 s.
+            duration=Math.Max(duration,sub!=null?5:2);
+            int steps=Math.Max(1,Math.Min(180,(int)Math.Ceiling(duration*30)));
+            for(int i=0;i<=steps;i++)
+            {
+                ApplyPose(duration*i/steps);
+                DrawSkeleton(true);
+            }
+            ApplyPose(clock);UpdateBones();
+            path.left=Math.Min(centreX,path.left+6);
+            path.right=Math.Min(Dim-centreX,path.right+6);
+            path.above=Math.Min(Dim-foot,path.above+4);
+            path.below=Math.Min(foot,path.below+4);
+            paths[pathKey]=path;measured=true;
+        }
         public float Fit(float scale)
         {
-            // Limit extreme costumes without rescaling every frame of an idle cycle.
-            return Mathf.Min(scale,Mathf.Min(222/Mathf.Max(1,maxH),424/Mathf.Max(1,maxW)));
+            MeasurePath();
+            float height=Math.Min(222/Math.Max(1,path.above),284/Math.Max(1,path.above+path.below));
+            float width=424/Math.Max(1,path.left+path.right);
+            if(CurrentFacing=="side"&&(lastPose=="walk"||lastPose=="run"))
+                width=Math.Min(width,242/Math.Max(1,Math.Max(path.left,path.right)));
+            return Math.Min(scale,Math.Min(height,width));
+        }
+        public float PlatformY(float scale){return Math.Min(Motion.Floor,291-path.below*scale);}
+        public void Limits(float scale,bool mirror,out float left,out float right)
+        {
+            float a=mirror?path.right:path.left,b=mirror?path.left:path.right;
+            if(CurrentFacing=="side"&&(lastPose=="walk"||lastPose=="run"))a=b=Math.Max(a,b);
+            left=Math.Max(Motion.Left,6+a*scale);
+            right=Math.Min(Motion.Right,586-b*scale);
         }
         public Rect Placement(Motion m,float scale)
         {
-            float l=Bounds.xMin-Centre;
-            if(m.Direction<0&&CurrentFacing=="side")l=Centre-Bounds.xMax;
-            float x=Mathf.Clamp(m.X,6-l*scale,586-(l+Bounds.width)*scale);
-            float y=Mathf.Max(m.Y,5+(Bounds.yMax-foot)*scale);
-            return new Rect(Mathf.Round(x-Centre*scale),Mathf.Round(y-(Dim-foot)*scale),Dim*scale,Dim*scale);
+            bool mirror=m.Direction<0&&CurrentFacing=="side";
+            Limits(scale,mirror,out float left,out float right);
+            float x=Mathf.Clamp(m.X,left,right);
+            float y=Mathf.Max(5+path.above*scale,m.Y+PlatformY(scale)-Motion.Floor);
+            float origin=mirror?Dim-centreX:centreX;
+            return new Rect(Mathf.Round(x-origin*scale),Mathf.Round(y-(Dim-foot)*scale),Dim*scale,Dim*scale);
         }
         public Rect HitArea(Motion m,float scale)
         {

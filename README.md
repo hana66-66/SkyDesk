@@ -2,14 +2,14 @@
 
 一款在 Windows 桌面上行走的非官方坎公桌宠。把小人拎到窗口上方松开，它会落在窗沿上。右键打开旅馆，可以换角色、试穿超级时装，也可以翻台词册听配音。
 
-**[下载 Windows x64 版](https://github.com/hana66-66/SkyDesk/releases/download/v0.4.5/SkyDesk-v0.4.5-win-x64.zip)** · [版本说明与校验值](https://github.com/hana66-66/SkyDesk/releases/tag/v0.4.5) · [Unity 动作预览](outputs/SkyDeskUnity/README.md)
+**[下载 Windows x64 版](https://github.com/hana66-66/SkyDesk/releases/download/v0.4.6/SkyDesk-v0.4.6-win-x64.zip)** · [版本说明与校验值](https://github.com/hana66-66/SkyDesk/releases/tag/v0.4.6) · [Unity 动作预览](outputs/SkyDeskUnity/README.md)
 
 > **需要自备有权使用的角色素材。** 仓库和程序包不含游戏骨骼、贴图、录音或完整图鉴。没有基础素材时，程序会提示缺少文件并退出。包内附有 150 位角色的清单模板、造型索引和少量手译字幕。
 
-## 0.4.5 更新
+## 0.4.6 更新
 
-- 快速连点三下触发的思考动作只播放一次。角色在最后的姿势停留 1.5 秒，再回到待机。期间哈娜的灵球和排球继续运动。
-- 拖动或切换动作可提前结束思考。Unity 预览和自定义 PNG 动作包里的 `question` 序列也会在末帧停留。
+- 在旅馆「原地待机」旁或托盘皇冠的右键菜单里勾选「开机自启」，下次登录 Windows 时只显示上次的桌宠。旅馆保持收起，也不会播放选角语音。
+- 修正喷射粒子、飘落的树叶和配饰引起的角色跳位，调整部分造型坐下、投喂和打盹时的落点。旅馆按造型固定预览比例，靠近屏幕边缘时会给动作留出空间。Unity 调试预览也同步修正了位置和缩放。
 - 从旧版升级时，先在旅馆点「退出程序」，再将压缩包内「桌上浮游城」文件夹中的内容覆盖到原程序目录。保留自己的素材、语音和图鉴文件夹。收藏与偏好设置会自动沿用。
 
 ## 第一次运行
@@ -18,6 +18,8 @@
 2. 把自己的 `角色素材` 文件夹放在 `桌上浮游城.exe` 旁边。如果已有 `manifest.json`，保留原清单。若只有素材文件，复制 [manifest.example.json](docs/manifest.example.json) 到 `角色素材` 目录，改名为 `manifest.json`，只保留自己拥有完整文件的角色条目。
 3. 可选用 PowerShell 运行 `检查素材.ps1`，核对程序、清单、图集、侧面骨骼和语音大小。检查脚本不会启动桌宠，也不会下载文件。
 4. 双击 `桌上浮游城.exe`。收起旅馆后，右键小人或点击托盘皇冠可再次打开。点击「退出程序」可完全关闭。
+
+「开机自启」默认关闭。勾选后，程序会在当前用户的 Windows 登录启动项中登记带有 `--tray` 参数的程序路径。取消勾选即可移除。若移动了程序目录，请在新位置重新勾选。手动双击程序仍会打开旅馆。
 
 以小公主为例，基础文件可以这样放。清单中的 `assetName` 对应图集文件名，贴图名以图集内的记录为准。程序会递归查找基础图集。缺少正面或背面骨骼时会使用侧面。
 
@@ -77,6 +79,7 @@
 - 用 Unity Hub 打开 `outputs/SkyDeskUnity`，测试版本为 6000.7.1f1。加载 `Assets/Scenes/SkyDesk.unity` 后按 Play 调试动作。
 - `work/voicecodec` 提供语音解码器源码及 x64 DLL。可使用 Zig 0.13.0 执行 `.\work\voicecodec\build.ps1 -Zig <zig.exe路径>` 重建，随后将 DLL 和声明同步到 Unity 的 `Assets/Plugins/x86_64`。
 - 如需更新衣柜索引，准备好 `角色素材/造型与时装/skins-manifest.json` 和 `gtwiki/data`，用 Python 3.9 或更高版本运行 `work/native/catalog03.py`，然后重新构建。
+- `work/native/placement.tsv` 按骨骼和皮肤记录动作所需的左右半宽、落点上方高度、下方深度，以及个别动作的纵向偏移。单位为原始像素。没有测量数据的造型使用完整画布。
 
 ### 验证
 
